@@ -1,3 +1,5 @@
+import type { AssetPath } from '$app/types';
+
 export interface IntegrationLink {
   label: string;
   url: string;
@@ -6,7 +8,7 @@ export interface IntegrationLink {
 export interface Integration {
   id: string;
   name: string;
-  thumbnail: string;
+  thumbnail?: AssetPath;
   description: string;
   author: string;
   tags: string[];
@@ -17,7 +19,7 @@ export interface Integration {
 export interface Game {
   id: string;
   name: string;
-  thumbnail: string;
+  thumbnail?: AssetPath;
   tags: string[];
   integrations: Integration[];
 }
@@ -26,13 +28,11 @@ export const games: Game[] = [
   {
     id: 'vrchat',
     name: 'VRChat',
-    thumbnail: '',
     tags: ['VR', 'Social'],
     integrations: [
       {
         id: 'vrchat-osc-haptics',
         name: 'Loreeem ipsum',
-        thumbnail: '',
         description: 'Lorem ipsum',
         author: 'OpenShock Community',
         tags: ['Haptic', 'Avatar', 'Realtime'],
@@ -44,13 +44,11 @@ export const games: Game[] = [
   {
     id: 'minecraft',
     name: 'Minecraft',
-    thumbnail: '',
     tags: ['Sandbox'],
     integrations: [
       {
         id: 'minecraft-haptic-mod',
         name: 'Lorem ipsum',
-        thumbnail: '',
         description: 'Lorem ipsum',
         author: 'CommunityDev',
         tags: ['Mod', 'Fabric', 'Mining'],
@@ -62,13 +60,11 @@ export const games: Game[] = [
   {
     id: 'beatsaber',
     name: 'Beat Saber',
-    thumbnail: '',
     tags: ['Rhythm', 'VR'],
     integrations: [
       {
         id: 'beatsaber-haptic',
         name: 'Lorem ipsum',
-        thumbnail: '',
         description: 'Lorem ipsum',
         author: 'RhythmDev',
         tags: ['Rhythm', 'Sync', 'Immersive'],
@@ -80,13 +76,11 @@ export const games: Game[] = [
   {
     id: 'ue5',
     name: 'Unreal Engine 5',
-    thumbnail: '',
     tags: ['Engine', 'Plugin'],
     integrations: [
       {
         id: 'ue5-haptic-plugin',
         name: 'Lorem ipsum',
-        thumbnail: '',
         description: 'Lorem ipsum',
         author: 'EngineDev',
         tags: ['Plugin', 'C++', 'UE5'],

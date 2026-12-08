@@ -1,5 +1,6 @@
-<script>
-  import { assets } from '$app/paths';
+<script lang="ts">
+  import { m } from '#lib/paraglide/messages.js';
+  import { asset } from '$app/paths';
   import Container from './Container.svelte';
   import ArrowRightIcon from './icons/ArrowRightIcon.svelte';
   import SparklesIcon from './icons/SparklesIcon.svelte';
@@ -8,41 +9,40 @@
 <div id="features">
   <Container>
     <div class="md:w-2/3 lg:w-1/2">
-      <SparklesIcon class="w-6 h-6 text-brand" />
+      <SparklesIcon class="text-brand h-6 w-6" />
 
-      <h2 class="my-8 text-2xl font-bold text-gray-700 dark:text-white md:text-4xl">
-        Safety and Security at the top most priority
+      <h2 class="my-8 text-2xl font-bold text-gray-700 md:text-4xl dark:text-white">
+        {m.features_title()}
       </h2>
       <p class="text-gray-600 dark:text-gray-300">
-        Safety and security settings are the top most priority for us, to make sure that you have
-        control and safety you need.
+        {m.features_description()}
         <br /><br />
-        On that basis, we have some key features to ensure you can control your shockers how you like!
+        {m.features_description_2()}
       </p>
     </div>
     <div
-      class="mt-16 grid divide-x divide-y divide-gray-100 dark:divide-gray-700 overflow-hidden rounded-3xl border border-gray-100 text-gray-600 dark:border-gray-700 sm:grid-cols-2 lg:grid-cols-4 lg:divide-y-0 xl:grid-cols-4"
+      class="mt-16 grid divide-x divide-y divide-gray-100 overflow-hidden rounded-3xl border border-gray-100 text-gray-600 sm:grid-cols-2 lg:grid-cols-4 lg:divide-y-0 xl:grid-cols-4 dark:divide-gray-700 dark:border-gray-700"
     >
       <div
-        class="group relative bg-white dark:bg-gray-800 transition hover:z-1 hover:shadow-2xl hover:shadow-gray-600/10"
+        class="group relative bg-white transition hover:z-1 hover:shadow-2xl hover:shadow-gray-600/10 dark:bg-gray-800"
       >
-        <div class="relative space-y-8 py-12 p-8">
+        <div class="relative space-y-8 p-8 py-12">
           <img
-            src="{assets}/images/features/speed-64.png"
+            src={asset('images/features/speed-64.png')}
             class="w-12"
             width="512"
             height="512"
-            alt="burger illustration"
+            alt=""
           />
 
           <div class="space-y-2">
             <h5
-              class="text-xl font-semibold text-gray-700 dark:text-white transition group-hover:text-primary"
+              class="group-hover:text-primary text-xl font-semibold text-gray-700 transition dark:text-white"
             >
-              Ultra low latency
+              {m.features_latency_title()}
             </h5>
             <p class="text-gray-600 dark:text-gray-300">
-              Our software architecture is designed to provide ultra low latency.
+              {m.features_latency_description()}
             </p>
           </div>
           <!-- <a
@@ -65,25 +65,25 @@
         </div>
       </div>
       <div
-        class="group relative bg-white dark:bg-gray-800 transition hover:z-1 hover:shadow-2xl hover:shadow-gray-600/10"
+        class="group relative bg-white transition hover:z-1 hover:shadow-2xl hover:shadow-gray-600/10 dark:bg-gray-800"
       >
-        <div class="relative space-y-8 py-12 p-8">
+        <div class="relative space-y-8 p-8 py-12">
           <img
-            src="{assets}/images/features/dashboard-96.png"
+            src={asset('images/features/dashboard-96.png')}
             class="w-12"
             width="512"
             height="512"
-            alt="burger illustration"
+            alt=""
           />
 
           <div class="space-y-2">
             <h5
-              class="text-xl font-semibold text-gray-700 dark:text-white transition group-hover:text-primary"
+              class="group-hover:text-primary text-xl font-semibold text-gray-700 transition dark:text-white"
             >
-              Control Web UI
+              {m.features_webui_title()}
             </h5>
             <p class="text-gray-600 dark:text-gray-300">
-              You have full control over your shockers and its limits via the web interface.
+              {m.features_webui_description()}
             </p>
           </div>
           <a
@@ -91,33 +91,33 @@
             target="_blank"
             class="flex items-center justify-between group-hover:text-gray-400"
           >
-            <span class="text-sm">Check it out</span>
+            <span class="text-sm">{m.features_webui_link()}</span>
             <ArrowRightIcon
-              class="w-5 h-5 -translate-x-4 text-2xl opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+              class="h-5 w-5 -translate-x-4 text-2xl opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100"
             />
           </a>
         </div>
       </div>
       <div
-        class="group relative bg-white dark:bg-gray-800 transition hover:z-1 hover:shadow-2xl hover:shadow-gray-600/10"
+        class="group relative bg-white transition hover:z-1 hover:shadow-2xl hover:shadow-gray-600/10 dark:bg-gray-800"
       >
-        <div class="relative space-y-8 py-12 p-8">
+        <div class="relative space-y-8 p-8 py-12">
           <img
-            src="{assets}/images/features/controller-96.png"
+            src={asset('images/features/controller-96.png')}
             class="w-12"
             width="512"
             height="512"
-            alt="burger illustration"
+            alt=""
           />
 
           <div class="space-y-2">
             <h5
-              class="text-xl font-semibold text-gray-700 dark:text-white transition group-hover:text-primary"
+              class="group-hover:text-primary text-xl font-semibold text-gray-700 transition dark:text-white"
             >
-              Game Integrations
+              {m.features_games_title()}
             </h5>
             <p class="text-gray-600 dark:text-gray-300">
-              VRChat, ChilloutVR, Minecraft, Lethal Company and more.
+              {m.features_games_description()}
             </p>
           </div>
           <a
@@ -125,44 +125,44 @@
             target="_blank"
             class="flex items-center justify-between group-hover:text-gray-400"
           >
-            <span class="text-sm">Awesome OpenShock Integrations</span>
+            <span class="text-sm">{m.features_games_link()}</span>
             <ArrowRightIcon
-              class="w-5 h-5 -translate-x-4 text-2xl opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+              class="h-5 w-5 -translate-x-4 text-2xl opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100"
             />
           </a>
         </div>
       </div>
       <div
-        class="group relative bg-gray-50 dark:bg-gray-900 transition hover:z-1 hover:shadow-2xl hover:shadow-gray-600/10"
+        class="group relative bg-gray-50 transition hover:z-1 hover:shadow-2xl hover:shadow-gray-600/10 dark:bg-gray-900"
       >
         <div
-          class="relative space-y-8 py-12 p-8 transition duration-300 group-hover:bg-white dark:group-hover:bg-gray-800"
+          class="relative space-y-8 p-8 py-12 transition duration-300 group-hover:bg-white dark:group-hover:bg-gray-800"
         >
           <img
             src="https://cdn-icons-png.flaticon.com/512/4341/4341025.png"
             class="w-12"
             width="512"
             height="512"
-            alt="burger illustration"
+            alt=""
           />
 
           <div class="space-y-2">
             <h5
-              class="text-xl font-semibold text-gray-700 dark:text-white transition group-hover:text-primary"
+              class="group-hover:text-primary text-xl font-semibold text-gray-700 transition dark:text-white"
             >
-              More features
+              {m.features_more_title()}
             </h5>
             <p class="text-gray-600 dark:text-gray-300">
-              Explore out docs or GitHub repostory for more features and integrations.
+              {m.features_more_description()}
             </p>
           </div>
           <a
             href="https://github.com/orgs/OpenShock/repositories"
             class="flex items-center justify-between group-hover:text-gray-400"
           >
-            <span class="text-sm">Read more</span>
+            <span class="text-sm">{m.features_more_link()}</span>
             <ArrowRightIcon
-              class="w-5 h-5 -translate-x-4 text-2xl opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+              class="h-5 w-5 -translate-x-4 text-2xl opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100"
             />
           </a>
         </div>

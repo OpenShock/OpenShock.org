@@ -1,7 +1,9 @@
 <script lang="ts">
+  import { m } from '#lib/paraglide/messages.js';
+  import { localizedHref } from '#lib/i18n/links.js';
   import { BookOpen, Cpu, Monitor, Sparkles } from '@lucide/svelte';
-  import { asset, resolve } from '$app/paths';
-  import { Button } from '$lib/components/ui/button';
+  import { asset } from '$app/paths';
+  import { Button } from '@openshock/svelte-core/components/ui/button';
   import type { Component } from 'svelte';
   import Container from './Container.svelte';
   import ThemeToggle from './ThemeToggle.svelte';
@@ -18,11 +20,11 @@
   }
 
   const navLinks: NavLink[] = [
-    { label: 'Features', href: '/#features', icon: Sparkles },
-    { label: 'Hardware', href: '/#hardware', icon: Cpu },
+    { label: m.nav_features(), href: localizedHref('/#features'), icon: Sparkles },
+    { label: m.nav_hardware(), href: localizedHref('/#hardware'), icon: Cpu },
     // Integrations page is a work in progress — hidden from nav for now.
-    { label: 'Desktop', href: resolve('/desktop'), icon: Monitor },
-    { label: 'Wiki', href: 'https://wiki.openshock.org', external: true, icon: BookOpen },
+    { label: m.nav_desktop(), href: localizedHref('/desktop'), icon: Monitor },
+    { label: m.nav_wiki(), href: 'https://wiki.openshock.org', external: true, icon: BookOpen },
     {
       label: 'Discord',
       href: 'https://discord.gg/OpenShock',
@@ -79,11 +81,15 @@
       <div
         class="relative z-30 flex flex-nowrap items-center justify-between gap-6 py-3 md:gap-0 md:py-4"
       >
-        <a href={resolve('/')} aria-label="logo" class="flex shrink-0 items-center space-x-2">
+        <a
+          href={localizedHref('/')}
+          aria-label={m.header_logo_label()}
+          class="flex shrink-0 items-center space-x-2"
+        >
           <img
             class="h-9"
-            src={asset('/branding/Logo/NavbarLogoSpin.svg')}
-            alt="OpenShock logo"
+            src={asset('branding/Logo/NavbarLogoSpin.svg')}
+            alt={m.footer_logo_alt()}
             fetchpriority="high"
           />
         </a>
@@ -134,7 +140,7 @@
 
         <!-- Mobile menu button -->
         <button
-          aria-label="Toggle navigation"
+          aria-label={m.header_toggle_navigation()}
           aria-expanded={isOpen}
           class="relative p-2 min-[1120px]:hidden"
           onclick={toggleNav}
@@ -149,17 +155,17 @@
     <!-- Mobile navigation backdrop -->
     <div
       aria-hidden="true"
-      class={`bg-background/80 fixed inset-0 z-10 backdrop-blur-sm transition-opacity duration-300 min-[1120px]:hidden ${
-        isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
-      }`}
+      class="bg-background/80 fixed inset-0 z-10 backdrop-blur-sm transition-opacity duration-300 min-[1120px]:hidden {isOpen
+        ? 'opacity-100'
+        : 'pointer-events-none opacity-0'}"
       onclick={closeNav}
     ></div>
 
     <!-- Mobile navigation menu -->
     <div
-      class={`bg-popover border-border absolute inset-x-0 top-full z-20 origin-top border-b transition-all duration-300 min-[1120px]:hidden ${
-        isOpen ? 'scale-y-100 opacity-100' : 'pointer-events-none scale-y-0 opacity-0'
-      }`}
+      class="bg-popover border-border absolute inset-x-0 top-full z-20 origin-top border-b transition-all duration-300 min-[1120px]:hidden {isOpen
+        ? 'scale-y-100 opacity-100'
+        : 'pointer-events-none scale-y-0 opacity-0'}"
     >
       <Container>
         <ul class="flex flex-col gap-1 py-4">

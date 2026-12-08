@@ -1,5 +1,5 @@
 import Fuse from 'fuse.js';
-import { allIntegrations, games } from './integrations';
+import { allIntegrations, games } from './integrations.js';
 
 const integrationFuse = new Fuse(allIntegrations, {
   keys: [

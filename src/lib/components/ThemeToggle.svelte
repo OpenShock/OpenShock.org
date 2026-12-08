@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { m } from '#lib/paraglide/messages.js';
   import { mode, setMode } from 'mode-watcher';
 
   const HOLD_DURATION = 1000;
@@ -54,7 +55,7 @@
 </script>
 
 <button
-  aria-label="Toggle theme (hold 1s for light mode)"
+  aria-label={m.theme_toggle_label()}
   class="hover:bg-muted hover:text-primary relative flex items-center justify-center rounded-full p-2 transition"
   onpointerdown={startPress}
   onpointerup={cancelPress}
