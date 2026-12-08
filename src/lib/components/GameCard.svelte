@@ -1,11 +1,12 @@
 <script lang="ts">
   import { asset } from '$app/paths';
-  import * as Card from '$lib/components/ui/card/index.js';
+  import type { AssetPath } from '$app/types';
+  import * as Card from '@openshock/svelte-core/components/ui/card';
   import ArrowRightIcon from './icons/ArrowRightIcon.svelte';
 
   interface Props {
     name: string;
-    image?: string;
+    image?: AssetPath;
     integrationCount: number;
     onselect: () => void;
   }
@@ -18,7 +19,7 @@
   onclick={onselect}
   class="group block w-full self-start text-left transition-all hover:-translate-y-0.5"
 >
-  <Card.Root class="transition-colors group-hover:ring-primary/40">
+  <Card.Root class="group-hover:ring-primary/40 transition-colors">
     <!-- Game Image -->
     {#if image}
       <img

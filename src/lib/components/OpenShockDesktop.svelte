@@ -1,7 +1,8 @@
 <script lang="ts">
+  import { m } from '#lib/paraglide/messages.js';
+  import { localizedHref } from '#lib/i18n/links.js';
   import { ArrowRight, Monitor } from '@lucide/svelte';
-  import { resolve } from '$app/paths';
-  import { Button } from '$lib/components/ui/button';
+  import { Button } from '@openshock/svelte-core/components/ui/button';
   import Container from './Container.svelte';
   import DesktopDownloadButton from './DesktopDownloadButton.svelte';
   import OpenShockDesktopMock from './OpenShockDesktopMock.svelte';
@@ -19,20 +20,18 @@
         </div>
 
         <div>
-          <h2 class="text-2xl font-bold text-gray-800 dark:text-white md:text-3xl">
-            One app. All your integrations.
+          <h2 class="text-2xl font-bold text-gray-800 md:text-3xl dark:text-white">
+            {m.desktop_teaser_title()}
           </h2>
           <p class="mt-4 text-gray-600 dark:text-gray-300">
-            OpenShock Desktop is a unified, module-based application for Windows. Instead of
-            installing and managing separate tools, you install modules — like ShockOSC — directly
-            inside one place, keeping everything in sync and easy to manage.
+            {m.desktop_teaser_description()}
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-4">
           <DesktopDownloadButton />
-          <Button href={resolve('/desktop')} variant="link" size="lg">
-            Learn more
+          <Button href={localizedHref('/desktop')} variant="link" size="lg">
+            {m.desktop_teaser_learn_more()}
             <ArrowRight class="size-4" />
           </Button>
         </div>
@@ -42,7 +41,7 @@
       <div class="relative lg:w-7/12">
         <div
           aria-hidden="true"
-          class="absolute inset-0 -z-10 scale-90 bg-linear-to-br from-primary/40 to-purple-500/30 opacity-50 blur-[80px] dark:opacity-40"
+          class="from-primary/40 absolute inset-0 -z-10 scale-90 bg-linear-to-br to-purple-500/30 opacity-50 blur-[80px] dark:opacity-40"
         ></div>
         <OpenShockDesktopMock />
       </div>

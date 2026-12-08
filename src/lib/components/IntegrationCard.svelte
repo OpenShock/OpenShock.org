@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
+  import { Badge } from '@openshock/svelte-core/components/ui/badge';
+  import * as Card from '@openshock/svelte-core/components/ui/card';
   import ExternalLinkIcon from './icons/ExternalLinkIcon.svelte';
   import GithubIcon from './icons/GithubIcon.svelte';
 
@@ -24,7 +24,7 @@
   rel={githubUrl ? 'external noopener' : undefined}
   class="group block transition-all hover:-translate-y-0.5"
 >
-  <Card.Root class="h-full transition-colors group-hover:ring-primary/40">
+  <Card.Root class="group-hover:ring-primary/40 h-full transition-colors">
     <!-- Image -->
     {#if image}
       <img

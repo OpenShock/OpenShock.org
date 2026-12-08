@@ -1,5 +1,5 @@
-import { Crosshair, Eye, Gamepad2, Medal, Radio, Wand2 } from '@lucide/svelte';
 import { asset } from '$app/paths';
+import { Crosshair, Eye, Gamepad2, Medal, Radio, Wand2 } from '@lucide/svelte';
 import type { Component } from 'svelte';
 
 export interface DesktopModule {
@@ -30,7 +30,7 @@ export const desktopModules: DesktopModule[] = [
   },
   {
     name: 'ShockOSC',
-    img: asset('/icons/ShockOSC.svg'),
+    img: asset('icons/ShockOSC.svg'),
     description: 'VRChat / OSC integration for avatar-driven control.',
   },
   {

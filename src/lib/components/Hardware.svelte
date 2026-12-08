@@ -1,22 +1,26 @@
-<script>
-  import { assets } from '$app/paths';
+<script lang="ts">
+  import { m } from '#lib/paraglide/messages.js';
+  import { splitAround } from '#lib/i18n/rich.js';
+  import { asset } from '$app/paths';
   import Container from './Container.svelte';
   import ArrowRightIcon from './icons/ArrowRightIcon.svelte';
   import DiyIcon from './icons/DiyIcon.svelte';
   import StoreIcon from './icons/StoreIcon.svelte';
+
+  const [vendorsBefore, vendorsAfter] = splitAround((link) => m.hardware_description_3({ link }));
 </script>
 
 <div id="hardware">
   <Container>
-    <img src="{assets}/icons/chip.webp" alt="chip" class="w-6 h-6" />
+    <img src={asset('icons/chip.webp')} alt={m.hardware_chip_alt()} class="h-6 w-6" />
 
     <div
-      class="space-y-6 justify-between text-gray-600 md:flex flex-row-reverse md:gap-6 md:space-y-0 lg:gap-12 lg:items-center"
+      class="flex-row-reverse justify-between space-y-6 text-gray-600 md:flex md:gap-6 md:space-y-0 lg:items-center lg:gap-12"
     >
-      <div class="md:5/12 lg:w-1/2 transition duration-700 hover:scale-105">
+      <div class="md:5/12 transition duration-700 hover:scale-105 lg:w-1/2">
         <img
-          src="{assets}/images/OpenShockCoreV2CasePink.webp"
-          alt="OpenShock hub"
+          src={asset('images/OpenShockCoreV2CasePink.webp')}
+          alt={m.hardware_hub_alt()}
           loading="lazy"
           width=""
           height=""
@@ -25,34 +29,33 @@
       </div>
       <div class="md:7/12 lg:w-1/2">
         <h2 class="text-3xl font-bold text-gray-900 md:text-4xl dark:text-white">
-          DIY Hardware (OpenShock Hub)
+          {m.hardware_title()}
         </h2>
         <p class="my-8 text-gray-600 dark:text-gray-300">
-          OpenShock supports various types of ESP-32's, which are low-cost, low-power
-          microcontrollers that can combied with a 443Mhz Transmitter to be used to control
-          shockers.
+          {m.hardware_description()}
           <br /><br />
-          You can build your own OpenShock Hub and integrate them with OpenShock by using our custom firmware.
-
+          {m.hardware_description_2()}
           <br /><br />
-          Our community also provides pre-built OpenShock Hubs for sale. Checkout the
-          <a class="text-primary" href="https://wiki.openshock.org/vendors/hardware/"
-            >community vendors</a
-          > for more information.
+          {vendorsBefore}<a
+            class="text-primary"
+            href="https://wiki.openshock.org/vendors/hardware/"
+          >
+            {m.hardware_vendors_link()}
+          </a>{vendorsAfter}
         </p>
         <div class="space-y-4">
           <a
             target="_blank"
             href="https://wiki.openshock.org/guides/diy/"
-            class="cursor-pointer my-4 flex gap-4 md:items-center hover:text-primary transition duration-300"
+            class="hover:text-primary my-4 flex cursor-pointer gap-4 transition duration-300 md:items-center"
           >
-            <div class="w-12 h-12 flex gap-4 rounded-full bg-indigo-100 dark:bg-indigo-900/20">
-              <DiyIcon class="w-6 h-6 m-auto text-indigo-500 dark:text-indigo-400" />
+            <div class="flex h-12 w-12 gap-4 rounded-full bg-indigo-100 dark:bg-indigo-900/20">
+              <DiyIcon class="m-auto h-6 w-6 text-indigo-500 dark:text-indigo-400" />
             </div>
-            <div class="w-5/6 flex">
-              <h3 class="font-semibold text-lg grow">Do-It-Yourself Guides</h3>
+            <div class="flex w-5/6">
+              <h3 class="grow text-lg font-semibold">{m.hardware_diy_guides()}</h3>
               <ArrowRightIcon
-                class="w-7 h-7 -translate-x-4 text-2xl transition duration-300 group/a-hover:text-primary"
+                class="group/a-hover:text-primary h-7 w-7 -translate-x-4 text-2xl transition duration-300"
               />
             </div>
           </a>
@@ -62,15 +65,15 @@
           <a
             target="_blank"
             href="https://wiki.openshock.org/vendors/hardware/"
-            class="cursor-pointer my-4 flex gap-4 md:items-center hover:text-primary transition duration-300"
+            class="hover:text-primary my-4 flex cursor-pointer gap-4 transition duration-300 md:items-center"
           >
-            <div class="w-12 h-12 flex gap-4 rounded-full bg-teal-100 dark:bg-teal-900/20">
-              <StoreIcon class="w-6 h-6 m-auto text-teal-600 dark:text-teal-400" />
+            <div class="flex h-12 w-12 gap-4 rounded-full bg-teal-100 dark:bg-teal-900/20">
+              <StoreIcon class="m-auto h-6 w-6 text-teal-600 dark:text-teal-400" />
             </div>
-            <div class="w-5/6 flex">
-              <h3 class="font-semibold text-lg grow">Prebuilt Vendor List</h3>
+            <div class="flex w-5/6">
+              <h3 class="grow text-lg font-semibold">{m.hardware_vendor_list()}</h3>
               <ArrowRightIcon
-                class="w-7 h-7 -translate-x-4 text-2xl transition duration-300 group/b-hover:text-primary"
+                class="group/b-hover:text-primary h-7 w-7 -translate-x-4 text-2xl transition duration-300"
               />
             </div>
           </a>

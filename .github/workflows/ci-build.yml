@@ -1,45 +1,59 @@
 on:
   push:
     branches:
-      - '*'
+      - '**'
   pull_request:
     branches:
-      - '*'
+      - '**'
     types: [opened, reopened, synchronize]
-  workflow_dispatch:
+  workflow_dispatch: # Manually invoked by user.
 
 name: ci-build
 
 env:
   ARTIFACT_NAME: openshock-landingpage.zip
-  NODE_ENV: production
 
 permissions:
   contents: read
+
 jobs:
   build:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-
-      - name: Setup Node.js
+      - name: Install Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.14.0
-          cache: 'pnpm'
-          cache-dependency-path: pnpm-lock.yaml
+          node-version-file: .nvmrc
 
-      - name: Install dependencies (include dev deps)
-        run: pnpm install --frozen-lockfile --strict-peer-dependencies
+      - name: Install pnpm & dependencies
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+          run_install: |
+            - args: [--frozen-lockfile, --strict-peer-dependencies]
+
+      - name: Check
+        shell: bash
+        run: pnpm run check
+
+      - name: Test
+        shell: bash
+        run: pnpm test
 
       - name: Build
+        shell: bash
         run: pnpm build
 
       - name: Compress internal artifacts
+        shell: bash
         run: |
           cd build
           zip -r ${{ env.ARTIFACT_NAME }} .

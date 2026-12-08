@@ -1,4 +1,5 @@
-<script>
+<script lang="ts">
+  import { m } from '#lib/paraglide/messages.js';
   import { asset } from '$app/paths';
   import Container from './Container.svelte';
   import ArrowUpRightIcon from './icons/ArrowUpRightIcon.svelte';
@@ -7,22 +8,22 @@
 <div id="webui-hero">
   <Container>
     <div
-      class="relative mx-auto max-w-6xl rounded-lg md:rounded-xl flex flex-col items-center text-center"
+      class="relative mx-auto flex max-w-6xl flex-col items-center rounded-lg text-center md:rounded-xl"
     >
       <div
         aria-hidden="true"
-        class="absolute inset-0 h-1/4 w-full grid grid-cols-2 -space-x-52 opacity-40 dark:opacity-20"
+        class="absolute inset-0 grid h-1/4 w-full grid-cols-2 -space-x-52 opacity-40 dark:opacity-20"
       >
         <div
-          class="blur-[106px] h-56 bg-linear-to-br from-primary to-purple-400 dark:from-blue-700"
+          class="from-primary h-56 bg-linear-to-br to-purple-400 blur-[106px] dark:from-blue-700"
         ></div>
         <div
-          class="blur-[106px] h-32 bg-linear-to-r from-cyan-400 to-sky-300 dark:to-indigo-600"
+          class="h-32 bg-linear-to-r from-cyan-400 to-sky-300 blur-[106px] dark:to-indigo-600"
         ></div>
       </div>
       <div class="relative">
         <div
-          class="relative inline-flex rounded-lg md:rounded-xl bg-zinc-500/25 overflow-hidden p-px"
+          class="relative inline-flex overflow-hidden rounded-lg bg-zinc-500/25 p-px md:rounded-xl"
           style="width: calc(100% - 5px);"
         >
           <span
@@ -32,9 +33,9 @@
           ></span>
           <img
             class="rounded-[inherit]"
-            alt="Shockers"
+            alt={m.webui_screenshot_alt()}
             style="z-index: 1;"
-            src={asset('/images/frontend/dark/shockers-page.webp')}
+            src={asset('images/frontend/dark/shockers-page.webp')}
           />
         </div>
       </div>
@@ -45,15 +46,16 @@
       >
         <a
           href="https://openshock.app"
-          aria-label="OpenShock app"
+          aria-label={m.webui_open_label()}
           target="_blank"
           class="group overflow-hidden rounded-full border border-zinc-500/10 bg-zinc-500/10 shadow-xl backdrop-blur-md transition hover:scale-110"
-          ><div
-            class="m-4 flex items-center justify-center rounded-full border border-zinc-500/90 bg-linear-to-b from-zinc-500/50 to-zinc-900/10 p-6 text-primary shadow-xl backdrop-blur-md transition group-hover:scale-105"
+        >
+          <div
+            class="text-primary m-4 flex items-center justify-center rounded-full border border-zinc-500/90 bg-linear-to-b from-zinc-500/50 to-zinc-900/10 p-6 shadow-xl backdrop-blur-md transition group-hover:scale-105"
           >
             <ArrowUpRightIcon />
-          </div></a
-        >
+          </div>
+        </a>
       </div>
     </div>
   </Container>
