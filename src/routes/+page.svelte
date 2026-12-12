@@ -8,12 +8,12 @@
   import WebUiHero from '#lib/components/WebUiHero.svelte';
 </script>
 
-<main class="space-y-20 mb-40">
+<main class="mb-40 space-y-32 md:space-y-44">
   <HeroSection />
   <WebUiHero />
   <FeaturesHero />
-  <OpenShockDesktop />
-  <Features />
   <Hardware />
+  <Features />
+  <OpenShockDesktop />
   <Partners />
 </main>

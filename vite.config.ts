@@ -7,6 +7,8 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { playwright } from '@vitest/browser-playwright';
 import * as child_process from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import license from 'rollup-plugin-license';
 import { type PluginOption, defineConfig } from 'vite';
 
@@ -26,6 +28,12 @@ function getGitHash() {
 }
 
 const commitHash = getGitHash();
+
+// SvelteKit's CSP only hashes the scripts it injects itself, so allow-list app.html's inline
+// scripts (the pre-paint theme script) by hashing them here.
+const appHtmlScriptHashes = [
+  ...readFileSync('src/app.html', 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g),
+].map(([, code]) => `sha256-${createHash('sha256').update(code!).digest('base64')}` as const);
 
 export default defineConfig(({ mode }) => {
   const isProduction = mode === 'production';
@@ -62,11 +70,10 @@ export default defineConfig(({ mode }) => {
               'https://*.openshock.app',
               'https://openshock.org',
               'https://*.openshock.org',
-              'https://cdn-icons-png.flaticon.com',
               'https://github.com',
               'https://avatars.githubusercontent.com',
             ],
-            'script-src': ['self', 'https://static.cloudflareinsights.com'],
+            'script-src': ['self', 'https://static.cloudflareinsights.com', ...appHtmlScriptHashes],
             'style-src': [
               'self',
               'unsafe-inline' /* inline style attributes (e.g. data-sveltekit wrapper) */,

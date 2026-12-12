@@ -12,7 +12,8 @@
   let { children }: Props = $props();
 </script>
 
-<ModeWatcher defaultMode="dark" track={false} />
+<!-- The pre-paint script lives in app.html so the CSP can allow it by hash. -->
+<ModeWatcher defaultMode="dark" track={false} disableHeadScriptInjection />
 <AppHeader />
 {@render children?.()}
 <AppFooter />

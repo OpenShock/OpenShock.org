@@ -1,81 +1,67 @@
-<script>
-  import { asset } from '$app/paths';
+<script lang="ts">
+  import { ArrowUpRight, Cpu, ShoppingBag, Wrench } from '@lucide/svelte';
   import Container from './Container.svelte';
-  import ArrowRightIcon from './icons/ArrowRightIcon.svelte';
-  import DiyIcon from './icons/DiyIcon.svelte';
-  import StoreIcon from './icons/StoreIcon.svelte';
+  import HubViewer from './hub/HubViewer.svelte';
+
+  const links = [
+    {
+      title: 'Do-It-Yourself guides',
+      description: 'Flash our firmware onto an ESP32 and wire up a 433 MHz transmitter.',
+      href: 'https://wiki.openshock.org/guides/diy/',
+      icon: Wrench,
+    },
+    {
+      title: 'Prebuilt hubs',
+      description: 'Get a ready-to-use hub from one of our community vendors.',
+      href: 'https://wiki.openshock.org/vendors/hardware/',
+      icon: ShoppingBag,
+    },
+  ];
 </script>
 
-<div id="hardware">
+<section id="hardware">
   <Container>
-    <img src={asset('icons/chip.webp')} alt="chip" class="w-6 h-6" />
-
-    <div
-      class="space-y-6 justify-between text-gray-600 md:flex flex-row-reverse md:gap-6 md:space-y-0 lg:gap-12 lg:items-center"
-    >
-      <div class="md:5/12 lg:w-1/2 transition duration-700 hover:scale-105">
-        <img
-          src={asset('images/OpenShockCoreV2CasePink.webp')}
-          alt="OpenShock hub"
-          loading="lazy"
-          width=""
-          height=""
-          class="w-full"
-        />
+    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="lg:order-2">
+        <HubViewer />
       </div>
-      <div class="md:7/12 lg:w-1/2">
-        <h2 class="text-3xl font-bold text-gray-900 md:text-4xl dark:text-white">
-          DIY Hardware (OpenShock Hub)
-        </h2>
-        <p class="my-8 text-gray-600 dark:text-gray-300">
-          OpenShock supports various types of ESP-32's, which are low-cost, low-power
-          microcontrollers that can combied with a 443Mhz Transmitter to be used to control
-          shockers.
-          <br /><br />
-          You can build your own OpenShock Hub and integrate them with OpenShock by using our custom firmware.
 
-          <br /><br />
-          Our community also provides pre-built OpenShock Hubs for sale. Checkout the
-          <a class="text-primary" href="https://wiki.openshock.org/vendors/hardware/">
-            community vendors
-          </a> for more information.
+      <div>
+        <p class="flex items-center gap-2 text-sm font-medium text-primary">
+          <Cpu class="size-4" aria-hidden="true" />
+          Hardware
         </p>
-        <div class="space-y-4">
-          <a
-            target="_blank"
-            href="https://wiki.openshock.org/guides/diy/"
-            class="cursor-pointer my-4 flex gap-4 md:items-center hover:text-primary transition duration-300"
-          >
-            <div class="w-12 h-12 flex gap-4 rounded-full bg-indigo-100 dark:bg-indigo-900/20">
-              <DiyIcon class="w-6 h-6 m-auto text-indigo-500 dark:text-indigo-400" />
-            </div>
-            <div class="w-5/6 flex">
-              <h3 class="font-semibold text-lg grow">Do-It-Yourself Guides</h3>
-              <ArrowRightIcon
-                class="w-7 h-7 -translate-x-4 text-2xl transition duration-300 group/a-hover:text-primary"
-              />
-            </div>
-          </a>
+        <h2 class="mt-4 text-3xl font-bold text-foreground md:text-4xl">The OpenShock Hub</h2>
+        <p class="mt-4 text-lg text-balance text-muted-foreground">
+          A low-cost ESP32 paired with a 433 MHz transmitter is all it takes to control your
+          shockers. Build your own with our open firmware, or grab a prebuilt one.
+        </p>
 
-          <div class="border border-gray-100 dark:border-gray-800"></div>
-
-          <a
-            target="_blank"
-            href="https://wiki.openshock.org/vendors/hardware/"
-            class="cursor-pointer my-4 flex gap-4 md:items-center hover:text-primary transition duration-300"
-          >
-            <div class="w-12 h-12 flex gap-4 rounded-full bg-teal-100 dark:bg-teal-900/20">
-              <StoreIcon class="w-6 h-6 m-auto text-teal-600 dark:text-teal-400" />
-            </div>
-            <div class="w-5/6 flex">
-              <h3 class="font-semibold text-lg grow">Prebuilt Vendor List</h3>
-              <ArrowRightIcon
-                class="w-7 h-7 -translate-x-4 text-2xl transition duration-300 group/b-hover:text-primary"
+        <div class="mt-8 grid gap-3">
+          {#each links as link (link.href)}
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener"
+              class="group flex items-center gap-4 rounded-xl border border-foreground/10 bg-card p-4 transition duration-300 hover:border-primary/35 hover:shadow-[0_8px_30px_-10px] hover:shadow-primary/40 focus-visible:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none"
+            >
+              <div
+                class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/20 ring-inset"
+              >
+                <link.icon class="size-5" aria-hidden="true" />
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="font-semibold text-foreground">{link.title}</h3>
+                <p class="mt-0.5 text-sm text-muted-foreground">{link.description}</p>
+              </div>
+              <ArrowUpRight
+                class="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                aria-hidden="true"
               />
-            </div>
-          </a>
+            </a>
+          {/each}
         </div>
       </div>
     </div>
   </Container>
-</div>
+</section>

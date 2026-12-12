@@ -28,6 +28,7 @@
 		"@tailwindcss/vite": "^4.3.5",
 		"@trivago/prettier-plugin-sort-imports": "^7.0.0",
 		"@types/node": "^26.6.12",
+		"@types/three": "^0.187.0",
 		"@typescript/native": "npm:typescript@^7.1.1-rc",
 		"@vitest/browser-playwright": "^5.1.2",
 		"eslint": "^10.16.0",
@@ -54,12 +55,15 @@
 	"packageManager": "pnpm@11.29.0",
 	"dependencies": {
 		"@lucide/svelte": "^1.90.0",
+		"@threlte/core": "^8.7.0",
+		"@threlte/extras": "^9.23.2",
 		"bits-ui": "2.24.0",
 		"clsx": "^2.1.1",
 		"fuse.js": "^7.5.0",
 		"mode-watcher": "^1.1.0",
 		"tailwind-merge": "^3.7.3",
-		"tailwind-variants": "^4.1.0"
+		"tailwind-variants": "^4.1.0",
+		"three": "^0.187.0"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",
