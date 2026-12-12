@@ -1,7 +1,7 @@
 <script lang="ts">
   import '../app.css';
-  import AppFooter from '$lib/components/AppFooter.svelte';
-  import AppHeader from '$lib/components/AppHeader.svelte';
+  import AppFooter from '#lib/components/AppFooter.svelte';
+  import AppHeader from '#lib/components/AppHeader.svelte';
   import { ModeWatcher } from 'mode-watcher';
   import type { Snippet } from 'svelte';
 

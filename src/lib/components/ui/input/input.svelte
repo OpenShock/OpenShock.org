@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { type WithElementRef, cn } from '$lib/utils/shadcn.js';
+  import { type WithElementRef, cn } from '#lib/utils/shadcn.js';
   import type { HTMLInputAttributes, HTMLInputTypeAttribute } from 'svelte/elements';
 
   type InputType = Exclude<HTMLInputTypeAttribute, 'file'>;

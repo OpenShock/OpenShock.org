@@ -1,3 +1,5 @@
+import type { AssetPath } from '$app/types';
+
 export interface IntegrationLink {
   label: string;
   url: string;
@@ -6,7 +8,7 @@ export interface IntegrationLink {
 export interface Integration {
   id: string;
   name: string;
-  thumbnail: string;
+  thumbnail: AssetPath | '';
   description: string;
   author: string;
   tags: string[];
@@ -17,7 +19,7 @@ export interface Integration {
 export interface Game {
   id: string;
   name: string;
-  thumbnail: string;
+  thumbnail: AssetPath | '';
   tags: string[];
   integrations: Integration[];
 }

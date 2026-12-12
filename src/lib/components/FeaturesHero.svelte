@@ -18,7 +18,7 @@
       <div class="mt-12 grid grid-cols-2 sm:grid-cols-4">
         <a class="p-4" target="_blank" href="https://github.com/OpenShock/ShockOSC">
           <img
-            src={asset('/images/games/VRC_Logo.png')}
+            src={asset('images/games/VRC_Logo.png')}
             class="h-12 w-auto mx-auto"
             loading="lazy"
             alt="client logo"
@@ -28,7 +28,7 @@
         </a>
         <a class="p-4 grayscale" target="_blank" href="https://github.com/OpenShock/ShockOSC">
           <img
-            src={asset('/images/games/CVR-white-small.png')}
+            src={asset('images/games/CVR-white-small.png')}
             class="h-12 w-auto mx-auto"
             loading="lazy"
             alt="client logo"
@@ -42,7 +42,7 @@
           href="https://modrinth.com/mod/shockcraft"
         >
           <img
-            src={asset('/images/games/Minecraft_franchise_logo.svg')}
+            src={asset('images/games/Minecraft_franchise_logo.svg')}
             class="h-9 w-auto m-auto"
             loading="lazy"
             alt="client logo"
@@ -52,7 +52,7 @@
         </a>
         <a class="p-4 flex" target="_blank" href="https://github.com/OpenShock/DiscordBot">
           <img
-            src={asset('/images/games/discord-logo-white.svg')}
+            src={asset('images/games/discord-logo-white.svg')}
             class="h-8 w-auto m-auto"
             loading="lazy"
             alt="client logo"

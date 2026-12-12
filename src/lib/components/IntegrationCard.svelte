@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Badge } from '$lib/components/ui/badge/index.js';
-  import * as Card from '$lib/components/ui/card/index.js';
+  import { Badge } from '#lib/components/ui/badge/index.js';
+  import * as Card from '#lib/components/ui/card/index.js';
   import ExternalLinkIcon from './icons/ExternalLinkIcon.svelte';
   import GithubIcon from './icons/GithubIcon.svelte';
 

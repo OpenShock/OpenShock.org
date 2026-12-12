@@ -30,7 +30,7 @@ export const desktopModules: DesktopModule[] = [
   },
   {
     name: 'ShockOSC',
-    img: asset('/icons/ShockOSC.svg'),
+    img: asset('icons/ShockOSC.svg'),
     description: 'VRChat / OSC integration for avatar-driven control.',
   },
   {

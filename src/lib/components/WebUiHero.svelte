@@ -34,7 +34,7 @@
             class="rounded-[inherit]"
             alt="Shockers"
             style="z-index: 1;"
-            src={asset('/images/frontend/dark/shockers-page.webp')}
+            src={asset('images/frontend/dark/shockers-page.webp')}
           />
         </div>
       </div>
@@ -48,12 +48,13 @@
           aria-label="OpenShock app"
           target="_blank"
           class="group overflow-hidden rounded-full border border-zinc-500/10 bg-zinc-500/10 shadow-xl backdrop-blur-md transition hover:scale-110"
-          ><div
+        >
+          <div
             class="m-4 flex items-center justify-center rounded-full border border-zinc-500/90 bg-linear-to-b from-zinc-500/50 to-zinc-900/10 p-6 text-primary shadow-xl backdrop-blur-md transition group-hover:scale-105"
           >
             <ArrowUpRightIcon />
-          </div></a
-        >
+          </div>
+        </a>
       </div>
     </div>
   </Container>

@@ -1,4 +1,10 @@
 <script lang="ts">
+  import Container from '#lib/components/Container.svelte';
+  import DesktopDownloadButton from '#lib/components/DesktopDownloadButton.svelte';
+  import ElectricBackground from '#lib/components/ElectricBackground.svelte';
+  import GithubIcon from '#lib/components/icons/GithubIcon.svelte';
+  import { Button } from '#lib/components/ui/button/index.ts';
+  import { type RepoModule, fetchDesktopModules } from '#lib/data/desktopRepo.ts';
   import {
     Boxes,
     ExternalLink,
@@ -9,12 +15,6 @@
     Zap,
   } from '@lucide/svelte';
   import { asset } from '$app/paths';
-  import Container from '$lib/components/Container.svelte';
-  import DesktopDownloadButton from '$lib/components/DesktopDownloadButton.svelte';
-  import ElectricBackground from '$lib/components/ElectricBackground.svelte';
-  import GithubIcon from '$lib/components/icons/GithubIcon.svelte';
-  import { Button } from '$lib/components/ui/button';
-  import { type RepoModule, fetchDesktopModules } from '$lib/data/desktopRepo';
   import { onMount } from 'svelte';
 
   let modules = $state<RepoModule[]>([]);
@@ -73,7 +73,10 @@
 
   // Add more screenshots to this list as they become available.
   const screenshots = [
-    { src: asset('/images/desktop/screenshot.webp'), alt: 'OpenShock Desktop — ForzaShock module' },
+    {
+      src: asset('images/desktop/screenshot.webp'),
+      alt: 'OpenShock Desktop — ForzaShock module',
+    },
   ];
 </script>
 
@@ -106,9 +109,11 @@
 
     <Container>
       <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
-        <img src={asset('/branding/Icon/Icon.svg')} alt="OpenShock Desktop" class="h-16 w-16" />
+        <img src={asset('branding/Icon/Icon.svg')} alt="OpenShock Desktop" class="h-16 w-16" />
+
         <h1 class="mt-6 text-4xl font-bold text-gray-900 md:text-6xl dark:text-white">
-          OpenShock <span class="text-primary">Desktop</span>
+          OpenShock
+          <span class="text-primary">Desktop</span>
         </h1>
         <p class="mt-6 text-lg text-gray-700 dark:text-gray-300">
           One unified, module-based app for Windows. Install integrations like ShockOSC directly
@@ -137,7 +142,7 @@
           class="absolute inset-0 -z-10 scale-90 bg-linear-to-br from-primary/40 to-purple-500/30 opacity-50 blur-[80px] dark:opacity-40"
         ></div>
         <img
-          src={asset('/images/desktop/screenshot.webp')}
+          src={asset('images/desktop/screenshot.webp')}
           alt="OpenShock Desktop"
           class="w-full rounded-xl shadow-2xl ring-1 ring-foreground/10"
         />

@@ -1,7 +1,7 @@
 <script lang="ts">
+  import { Card } from '#lib/components/ui/card/index.ts';
   import { ArrowRight } from '@lucide/svelte';
   import { asset } from '$app/paths';
-  import { Card } from '$lib/components/ui/card';
   import { fade } from 'svelte/transition';
   import CloudflareLogo from './CloudflareLogo.svelte';
   import Container from './Container.svelte';
@@ -32,7 +32,7 @@
       description:
         'Saturday Party Streaming on Twitch, Fansly and more, while helping spread the word about OpenShock to their community.',
       link: 'https://linktree.club69.club/',
-      banner: asset('/partner/club69_banner.png'),
+      banner: asset('partner/club69_banner.png'),
     },
   ];
 
@@ -106,6 +106,7 @@
                     <span class="text-lg font-bold text-gray-800 dark:text-white">
                       {currentPartner.name}
                     </span>
+
                     <span
                       class="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
                     >
@@ -143,6 +144,7 @@
                     <span class="text-lg font-bold text-gray-800 dark:text-white">
                       {currentPartner.name}
                     </span>
+
                     <span
                       class="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
                     >

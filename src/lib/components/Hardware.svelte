@@ -1,5 +1,5 @@
 <script>
-  import { assets } from '$app/paths';
+  import { asset } from '$app/paths';
   import Container from './Container.svelte';
   import ArrowRightIcon from './icons/ArrowRightIcon.svelte';
   import DiyIcon from './icons/DiyIcon.svelte';
@@ -8,14 +8,14 @@
 
 <div id="hardware">
   <Container>
-    <img src="{assets}/icons/chip.webp" alt="chip" class="w-6 h-6" />
+    <img src={asset('icons/chip.webp')} alt="chip" class="w-6 h-6" />
 
     <div
       class="space-y-6 justify-between text-gray-600 md:flex flex-row-reverse md:gap-6 md:space-y-0 lg:gap-12 lg:items-center"
     >
       <div class="md:5/12 lg:w-1/2 transition duration-700 hover:scale-105">
         <img
-          src="{assets}/images/OpenShockCoreV2CasePink.webp"
+          src={asset('images/OpenShockCoreV2CasePink.webp')}
           alt="OpenShock hub"
           loading="lazy"
           width=""
@@ -36,9 +36,9 @@
 
           <br /><br />
           Our community also provides pre-built OpenShock Hubs for sale. Checkout the
-          <a class="text-primary" href="https://wiki.openshock.org/vendors/hardware/"
-            >community vendors</a
-          > for more information.
+          <a class="text-primary" href="https://wiki.openshock.org/vendors/hardware/">
+            community vendors
+          </a> for more information.
         </p>
         <div class="space-y-4">
           <a

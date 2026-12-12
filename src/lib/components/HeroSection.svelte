@@ -1,5 +1,5 @@
 <script>
-  import { Button } from '$lib/components/ui/button';
+  import { Button } from '#lib/components/ui/button/index.ts';
   import Container from './Container.svelte';
   import ElectricBackground from './ElectricBackground.svelte';
   import BrowserIcon from './icons/BrowserIcon.svelte';

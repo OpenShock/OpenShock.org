@@ -22,7 +22,7 @@
         <!-- Brand column (spans full width on mobile) -->
         <div class="col-span-2 md:col-span-1 space-y-6">
           <a href="/#home" class="inline-flex items-center space-x-2">
-            <img class="h-8" src={asset('/branding/Logo/Logo.svg')} alt="OpenShock logo" />
+            <img class="h-8" src={asset('branding/Logo/Logo.svg')} alt="OpenShock logo" />
           </a>
           <p class="text-sm leading-relaxed text-gray-500 dark:text-gray-400 max-w-xs">
             Open-source shock collar platform. Free, self-hostable, and community-driven.
@@ -61,10 +61,20 @@
           <h3 class="text-xs font-semibold uppercase tracking-widest text-gray-900 dark:text-white">
             Product
           </h3>
+
           <ul class="space-y-3 text-sm text-gray-500 dark:text-gray-400">
-            <li><a href="/#home" class="transition hover:text-primary">Home</a></li>
-            <li><a href="/#features" class="transition hover:text-primary">Features</a></li>
-            <li><a href="/#hardware" class="transition hover:text-primary">Hardware</a></li>
+            <li>
+              <a href="/#home" class="transition hover:text-primary">Home</a>
+            </li>
+
+            <li>
+              <a href="/#features" class="transition hover:text-primary">Features</a>
+            </li>
+
+            <li>
+              <a href="/#hardware" class="transition hover:text-primary">Hardware</a>
+            </li>
+
             <li>
               <a href="https://openshock.app" target="_blank" class="transition hover:text-primary">
                 OpenShock.app

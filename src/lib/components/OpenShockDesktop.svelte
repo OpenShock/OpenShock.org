@@ -1,7 +1,7 @@
 <script lang="ts">
+  import { Button } from '#lib/components/ui/button/index.ts';
   import { ArrowRight, Monitor } from '@lucide/svelte';
   import { resolve } from '$app/paths';
-  import { Button } from '$lib/components/ui/button';
   import Container from './Container.svelte';
   import DesktopDownloadButton from './DesktopDownloadButton.svelte';
   import OpenShockDesktopMock from './OpenShockDesktopMock.svelte';
@@ -31,9 +31,8 @@
 
         <div class="flex flex-wrap items-center gap-4">
           <DesktopDownloadButton />
-          <Button href={resolve('/desktop')} variant="link" size="lg">
-            Learn more
-            <ArrowRight class="size-4" />
+          <Button href={resolve('desktop')} variant="link" size="lg">
+            Learn more <ArrowRight class="size-4" />
           </Button>
         </div>
       </div>

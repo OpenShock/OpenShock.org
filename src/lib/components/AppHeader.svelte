@@ -1,7 +1,7 @@
 <script lang="ts">
+  import { Button } from '#lib/components/ui/button/index.ts';
   import { BookOpen, Cpu, Monitor, Sparkles } from '@lucide/svelte';
   import { asset, resolve } from '$app/paths';
-  import { Button } from '$lib/components/ui/button';
   import type { Component } from 'svelte';
   import Container from './Container.svelte';
   import ThemeToggle from './ThemeToggle.svelte';
@@ -21,8 +21,15 @@
     { label: 'Features', href: '/#features', icon: Sparkles },
     { label: 'Hardware', href: '/#hardware', icon: Cpu },
     // Integrations page is a work in progress — hidden from nav for now.
-    { label: 'Desktop', href: resolve('/desktop'), icon: Monitor },
-    { label: 'Wiki', href: 'https://wiki.openshock.org', external: true, icon: BookOpen },
+    { label: 'Desktop', href: resolve('desktop'), icon: Monitor },
+
+    {
+      label: 'Wiki',
+      href: 'https://wiki.openshock.org',
+      external: true,
+      icon: BookOpen,
+    },
+
     {
       label: 'Discord',
       href: 'https://discord.gg/OpenShock',
@@ -82,7 +89,7 @@
         <a href={resolve('/')} aria-label="logo" class="flex shrink-0 items-center space-x-2">
           <img
             class="h-9"
-            src={asset('/branding/Logo/NavbarLogoSpin.svg')}
+            src={asset('branding/Logo/NavbarLogoSpin.svg')}
             alt="OpenShock logo"
             fetchpriority="high"
           />

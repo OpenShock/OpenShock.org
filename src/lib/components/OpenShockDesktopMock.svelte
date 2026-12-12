@@ -1,7 +1,7 @@
 <script lang="ts">
+  import { desktopModules } from '#lib/data/desktopModules.ts';
   import { ChevronDown, LayoutGrid, Square, Wifi } from '@lucide/svelte';
   import { asset } from '$app/paths';
-  import { desktopModules } from '$lib/data/desktopModules';
 
   const chevronModules = new Set(['Sentry', 'Example Module', 'ShockOSC', 'Local Relay']);
   const modules = desktopModules.map((m) => ({
@@ -17,7 +17,8 @@
   <!-- Window chrome / title bar -->
   <div class="flex items-center border-b border-foreground/10 bg-muted px-3 py-2">
     <div class="flex items-center gap-2">
-      <img src={asset('/branding/Icon/Icon.svg')} alt="OpenShock" class="size-3.5" />
+      <img src={asset('branding/Icon/Icon.svg')} alt="OpenShock" class="size-3.5" />
+
       <span class="text-xs font-medium text-foreground">OpenShock</span>
     </div>
     <div class="ml-auto flex items-center gap-2">
@@ -32,7 +33,7 @@
     <!-- Sidebar -->
     <div class="flex w-[42%] flex-col border-r border-foreground/10 p-3">
       <img
-        src={asset('/branding/Logo/NavbarLogoSpin.svg')}
+        src={asset('branding/Logo/NavbarLogoSpin.svg')}
         alt="OpenShock"
         class="h-7 self-start px-1"
       />

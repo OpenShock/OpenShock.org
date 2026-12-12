@@ -1,5 +1,5 @@
 <script>
-  import { assets } from '$app/paths';
+  import { asset } from '$app/paths';
   import Container from './Container.svelte';
   import ArrowRightIcon from './icons/ArrowRightIcon.svelte';
   import SparklesIcon from './icons/SparklesIcon.svelte';
@@ -28,7 +28,7 @@
       >
         <div class="relative space-y-8 py-12 p-8">
           <img
-            src="{assets}/images/features/speed-64.png"
+            src={asset('images/features/speed-64.png')}
             class="w-12"
             width="512"
             height="512"
@@ -69,7 +69,7 @@
       >
         <div class="relative space-y-8 py-12 p-8">
           <img
-            src="{assets}/images/features/dashboard-96.png"
+            src={asset('images/features/dashboard-96.png')}
             class="w-12"
             width="512"
             height="512"
@@ -103,7 +103,7 @@
       >
         <div class="relative space-y-8 py-12 p-8">
           <img
-            src="{assets}/images/features/controller-96.png"
+            src={asset('images/features/controller-96.png')}
             class="w-12"
             width="512"
             height="512"

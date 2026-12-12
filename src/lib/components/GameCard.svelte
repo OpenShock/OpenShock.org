@@ -1,11 +1,12 @@
 <script lang="ts">
+  import * as Card from '#lib/components/ui/card/index.js';
   import { asset } from '$app/paths';
-  import * as Card from '$lib/components/ui/card/index.js';
+  import type { AssetPath } from '$app/types';
   import ArrowRightIcon from './icons/ArrowRightIcon.svelte';
 
   interface Props {
     name: string;
-    image?: string;
+    image?: AssetPath | '';
     integrationCount: number;
     onselect: () => void;
   }
