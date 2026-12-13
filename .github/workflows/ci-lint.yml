@@ -1,0 +1,49 @@
+name: ci-lint
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - '**'
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+
+      - name: Install Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install pnpm & dependencies
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+          run_install: |
+            - args: [--frozen-lockfile, --strict-peer-dependencies]
+
+      # A stale lockfile entry can keep a second copy of a package that every range
+      # accepts a single version of. For svelte that surfaces as confusing type errors,
+      # since `SnippetReturn` is a `unique symbol` and so is nominal per declaration file.
+      - name: Check Lockfile Deduplication
+        run: pnpm dedupe --check
+
+      - name: Run Formatting Check
+        run: pnpm run format:check
+
+      - name: Run Linting
+        run: pnpm run lint

@@ -10,8 +10,11 @@ Took some inspiration from [Hoppscotch landing page](https://hoppscotch.com)
 
 How to run the project locally:
 
+- `git submodule update --init` (or clone with `--recurse-submodules`): the shared UI lives in `packages/svelte-core`
 - `pnpm i`
 - `pnpm dev`
+
+UI text lives in `messages/{locale}.json` (English in `en.json` is the source) and is compiled by [Paraglide](https://inlang.com/m/gerre34r/library-inlang-paraglideJs). Run `pnpm i18n:compile` after editing it outside the dev server. Every page is prerendered once per locale: English at `/`, the others under `/{locale}/`.
 
 Dev server should now be serving at `http://localhost:5173`
 
