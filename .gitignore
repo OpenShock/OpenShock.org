@@ -33,3 +33,6 @@ yarn.lock
 project.inlang/cache
 
 .playwright-mcp
+
+# Blender auto-backups
+*.blend1

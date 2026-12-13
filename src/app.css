@@ -5,8 +5,11 @@
 /*
  * Site overrides on top of the shared svelte-core theme. Only tokens that differ
  * from it live here: the brand-pink primary and the tinted light palette.
+ *
+ * The light palette is scoped with :not(.dark): a plain :root rule has the same specificity as
+ * the theme's .dark block and comes after it, so it would override the dark colours too.
  */
-:root {
+:root:not(.dark) {
   --background: oklch(0.985 0.004 290);
   --foreground: oklch(0.28 0.015 290);
   --card-foreground: oklch(0.28 0.015 290);

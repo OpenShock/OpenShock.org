@@ -18,7 +18,10 @@
 		"i18n:compile": "paraglide-js compile --silent"
 	},
 	"dependencies": {
-		"@openshock/svelte-core": "workspace:*"
+		"@openshock/svelte-core": "workspace:*",
+		"@threlte/core": "^8.7.0",
+		"@threlte/extras": "^9.23.2",
+		"three": "^0.187.0"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^2.1.1",
@@ -34,6 +37,7 @@
 		"@testing-library/jest-dom": "^7.0.1",
 		"@testing-library/svelte": "^5.3.1",
 		"@types/node": "^26.6.6",
+		"@types/three": "^0.187.0",
 		"@typescript/native": "npm:typescript@~7.0.2",
 		"bits-ui": "2.23.0",
 		"clsx": "^2.1.1",

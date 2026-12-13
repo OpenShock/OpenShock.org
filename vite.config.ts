@@ -107,7 +107,6 @@ const sveltekitConfig: KitConfigParam = {
         'https://*.openshock.app',
         'https://openshock.org',
         'https://*.openshock.org',
-        'https://cdn-icons-png.flaticon.com',
         'https://github.com',
         'https://avatars.githubusercontent.com',
       ],

@@ -14,12 +14,12 @@
   <meta name="description" content={m.meta_description()} />
 </svelte:head>
 
-<main class="mb-40 space-y-20">
+<main class="mb-40 space-y-32 md:space-y-44">
   <HeroSection />
   <WebUiHero />
   <FeaturesHero />
-  <OpenShockDesktop />
-  <Features />
   <Hardware />
+  <Features />
+  <OpenShockDesktop />
   <Partners />
 </main>

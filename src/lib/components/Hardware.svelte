@@ -1,84 +1,67 @@
 <script lang="ts">
   import { m } from '#lib/paraglide/messages.js';
-  import { splitAround } from '#lib/i18n/rich.js';
-  import { asset } from '$app/paths';
+  import { ArrowUpRight, Cpu, ShoppingBag, Wrench } from '@lucide/svelte';
   import Container from './Container.svelte';
-  import ArrowRightIcon from './icons/ArrowRightIcon.svelte';
-  import DiyIcon from './icons/DiyIcon.svelte';
-  import StoreIcon from './icons/StoreIcon.svelte';
+  import HubViewer from './hub/HubViewer.svelte';
 
-  const [vendorsBefore, vendorsAfter] = splitAround((link) => m.hardware_description_3({ link }));
+  const links = [
+    {
+      title: m.hardware_diy_title(),
+      description: m.hardware_diy_description(),
+      href: 'https://wiki.openshock.org/guides/diy/',
+      icon: Wrench,
+    },
+    {
+      title: m.hardware_prebuilt_title(),
+      description: m.hardware_prebuilt_description(),
+      href: 'https://wiki.openshock.org/vendors/hardware/',
+      icon: ShoppingBag,
+    },
+  ];
 </script>
 
-<div id="hardware">
+<section id="hardware">
   <Container>
-    <img src={asset('icons/chip.webp')} alt={m.hardware_chip_alt()} class="h-6 w-6" />
-
-    <div
-      class="flex-row-reverse justify-between space-y-6 text-gray-600 md:flex md:gap-6 md:space-y-0 lg:items-center lg:gap-12"
-    >
-      <div class="md:5/12 transition duration-700 hover:scale-105 lg:w-1/2">
-        <img
-          src={asset('images/OpenShockCoreV2CasePink.webp')}
-          alt={m.hardware_hub_alt()}
-          loading="lazy"
-          width=""
-          height=""
-          class="w-full"
-        />
+    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="lg:order-2">
+        <HubViewer />
       </div>
-      <div class="md:7/12 lg:w-1/2">
-        <h2 class="text-3xl font-bold text-gray-900 md:text-4xl dark:text-white">
-          {m.hardware_title()}
-        </h2>
-        <p class="my-8 text-gray-600 dark:text-gray-300">
-          {m.hardware_description()}
-          <br /><br />
-          {m.hardware_description_2()}
-          <br /><br />
-          {vendorsBefore}<a
-            class="text-primary"
-            href="https://wiki.openshock.org/vendors/hardware/"
-          >
-            {m.hardware_vendors_link()}
-          </a>{vendorsAfter}
+
+      <div>
+        <p class="text-primary flex items-center gap-2 text-sm font-medium">
+          <Cpu class="size-4" aria-hidden="true" />
+          {m.nav_hardware()}
         </p>
-        <div class="space-y-4">
-          <a
-            target="_blank"
-            href="https://wiki.openshock.org/guides/diy/"
-            class="hover:text-primary my-4 flex cursor-pointer gap-4 transition duration-300 md:items-center"
-          >
-            <div class="flex h-12 w-12 gap-4 rounded-full bg-indigo-100 dark:bg-indigo-900/20">
-              <DiyIcon class="m-auto h-6 w-6 text-indigo-500 dark:text-indigo-400" />
-            </div>
-            <div class="flex w-5/6">
-              <h3 class="grow text-lg font-semibold">{m.hardware_diy_guides()}</h3>
-              <ArrowRightIcon
-                class="group/a-hover:text-primary h-7 w-7 -translate-x-4 text-2xl transition duration-300"
-              />
-            </div>
-          </a>
+        <h2 class="text-foreground mt-4 text-3xl font-bold md:text-4xl">{m.hardware_title()}</h2>
+        <p class="text-muted-foreground mt-4 text-lg text-balance">
+          {m.hardware_description()}
+        </p>
 
-          <div class="border border-gray-100 dark:border-gray-800"></div>
-
-          <a
-            target="_blank"
-            href="https://wiki.openshock.org/vendors/hardware/"
-            class="hover:text-primary my-4 flex cursor-pointer gap-4 transition duration-300 md:items-center"
-          >
-            <div class="flex h-12 w-12 gap-4 rounded-full bg-teal-100 dark:bg-teal-900/20">
-              <StoreIcon class="m-auto h-6 w-6 text-teal-600 dark:text-teal-400" />
-            </div>
-            <div class="flex w-5/6">
-              <h3 class="grow text-lg font-semibold">{m.hardware_vendor_list()}</h3>
-              <ArrowRightIcon
-                class="group/b-hover:text-primary h-7 w-7 -translate-x-4 text-2xl transition duration-300"
+        <div class="mt-8 grid gap-3">
+          {#each links as link (link.href)}
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener"
+              class="group border-foreground/10 bg-card hover:border-primary/35 hover:shadow-primary/40 focus-visible:border-primary/50 focus-visible:ring-primary/40 flex items-center gap-4 rounded-xl border p-4 transition duration-300 hover:shadow-[0_8px_30px_-10px] focus-visible:ring-2 focus-visible:outline-none"
+            >
+              <div
+                class="bg-primary/10 text-primary ring-primary/20 flex size-10 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset"
+              >
+                <link.icon class="size-5" aria-hidden="true" />
+              </div>
+              <div class="min-w-0 flex-1">
+                <h3 class="text-foreground font-semibold">{link.title}</h3>
+                <p class="text-muted-foreground mt-0.5 text-sm">{link.description}</p>
+              </div>
+              <ArrowUpRight
+                class="text-muted-foreground group-hover:text-foreground size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
               />
-            </div>
-          </a>
+            </a>
+          {/each}
         </div>
       </div>
     </div>
   </Container>
-</div>
+</section>

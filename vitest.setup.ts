@@ -9,6 +9,19 @@ if (typeof window !== 'undefined') {
     disconnect() {}
   };
 
+  // Never reports an intersection, so lazily loaded content (the 3D hub viewer) stays unloaded.
+  globalThis.IntersectionObserver ??= class {
+    readonly root = null;
+    readonly rootMargin = '';
+    readonly thresholds = [];
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  } as unknown as typeof IntersectionObserver;
+
   // Report `prefers-reduced-motion: reduce` (and no other match) so animated
   // components such as ElectricBackground take their static path.
   window.matchMedia ??= (query: string) =>

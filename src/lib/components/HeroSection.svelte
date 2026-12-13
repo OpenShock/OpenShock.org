@@ -1,15 +1,47 @@
 <script lang="ts">
-  import { m } from '#lib/paraglide/messages.js';
   import { splitAround } from '#lib/i18n/rich.js';
+  import { m } from '#lib/paraglide/messages.js';
   import { Button } from '@openshock/svelte-core/components/ui/button';
+  import {
+    ArrowRight,
+    ArrowUpRight,
+    BookOpen,
+    CircuitBoard,
+    ShoppingBag,
+    SlidersHorizontal,
+    Terminal,
+  } from '@lucide/svelte';
   import Container from './Container.svelte';
   import ElectricBackground from './ElectricBackground.svelte';
-  import BrowserIcon from './icons/BrowserIcon.svelte';
-  import CodeIcon from './icons/CodeIcon.svelte';
-  import DiyIcon from './icons/DiyIcon.svelte';
-  import StoreIcon from './icons/StoreIcon.svelte';
+
+  const highlights = [
+    {
+      title: m.hero_easy_title(),
+      description: m.hero_easy_description(),
+      href: 'https://openshock.app',
+      linkLabel: 'openshock.app',
+      icon: SlidersHorizontal,
+    },
+    {
+      title: m.hero_diy_title(),
+      description: m.hero_diy_description(),
+      href: 'https://wiki.openshock.org/guides/diy/',
+      linkLabel: m.hero_diy_link(),
+      icon: CircuitBoard,
+    },
+    {
+      title: m.hero_api_title(),
+      description: m.hero_api_description(),
+      href: 'https://api.openshock.app/scalar/viewer',
+      linkLabel: m.hero_api_link(),
+      icon: Terminal,
+    },
+  ];
 
   const [titleBefore, titleAfter] = splitAround((highlight) => m.hero_title({ highlight }));
+  const [subtitleBefore, subtitleAfter] = splitAround((highlight) =>
+    m.hero_subtitle({ highlight })
+  );
 </script>
 
 <div id="home" class="relative overflow-hidden">
@@ -26,23 +58,32 @@
   <Container>
     <div class="relative pt-40">
       <div class="mx-auto text-center lg:w-2/3">
-        <h1 class="text-5xl font-bold text-gray-900 md:text-6xl xl:text-7xl dark:text-white">
-          {titleBefore}<span class="text-primary">{m.hero_title_highlight()}</span>{titleAfter}
-        </h1>
-        <p class="mt-8 text-gray-700 dark:text-gray-300">
-          {m.hero_description()}
+        <div class="relative">
+          <div
+            aria-hidden="true"
+            class="bg-primary/40 pointer-events-none absolute top-1/2 left-1/2 -z-10 h-48 w-2/3 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[100px]"
+          ></div>
+          <h1 class="text-5xl font-bold text-gray-900 md:text-6xl xl:text-7xl dark:text-white">
+            {titleBefore}<span class="text-primary">{m.hero_title_highlight()}</span>{titleAfter}
+          </h1>
+        </div>
+        <p class="text-muted-foreground mx-auto mt-6 max-w-xl text-lg text-balance">
+          {subtitleBefore}<span class="text-foreground font-medium">
+            {m.hero_subtitle_highlight()}
+          </span>{subtitleAfter}
         </p>
 
-        <div class="mt-16 flex flex-wrap justify-center gap-x-6 gap-y-4">
+        <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
           <Button
             href="https://wiki.openshock.org/vendors/hardware/"
             target="_blank"
             rel="noopener"
             size="lg"
-            class="h-11 w-full px-6 text-base sm:w-max"
+            class="group shadow-primary/60 hover:shadow-primary/80 h-11 gap-2 px-6 text-base shadow-[0_8px_24px_-8px] sm:min-w-44"
           >
-            <StoreIcon class="size-4" />
+            <ShoppingBag class="size-4" />
             {m.hero_buy_hardware()}
+            <ArrowRight class="size-4 transition-transform group-hover:translate-x-0.5" />
           </Button>
           <Button
             href="https://wiki.openshock.org"
@@ -50,69 +91,43 @@
             rel="noopener"
             variant="outline"
             size="lg"
-            class="h-11 w-full px-6 text-base sm:w-max"
+            class="border-foreground/15 bg-foreground/5 hover:bg-foreground/10 h-11 gap-2 px-6 text-base backdrop-blur-sm sm:min-w-44"
           >
-            {m.nav_wiki()}
+            <BookOpen class="size-4" />
+            {m.hero_read_wiki()}
           </Button>
         </div>
 
-        <div class="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a
-            href="https://openshock.app"
-            target="_blank"
-            rel="noopener"
-            class="group bg-card ring-foreground/10 hover:bg-accent/50 flex flex-col gap-4 rounded-xl p-4 text-left ring-1 transition duration-300"
-          >
-            <div
-              class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 dark:bg-indigo-900/30"
+        <div class="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {#each highlights as item (item.href)}
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener"
+              class="group border-foreground/10 bg-card hover:border-primary/35 hover:shadow-primary/40 focus-visible:border-primary/50 focus-visible:ring-primary/40 flex flex-col gap-4 rounded-xl border p-4 text-left transition duration-300 hover:shadow-[0_8px_30px_-10px] focus-visible:ring-2 focus-visible:outline-none"
             >
-              <BrowserIcon class="h-5 w-5 text-indigo-500 dark:text-indigo-400" />
-            </div>
-            <div>
-              <h3 class="font-semibold text-gray-800 dark:text-white">{m.hero_easy_title()}</h3>
-              <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                {m.hero_easy_description()}
-              </p>
-            </div>
-          </a>
-
-          <a
-            href="https://wiki.openshock.org/guides/diy/"
-            target="_blank"
-            rel="noopener"
-            class="group bg-card ring-foreground/10 hover:bg-accent/50 flex flex-col gap-4 rounded-xl p-4 text-left ring-1 transition duration-300"
-          >
-            <div
-              class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-100 dark:bg-teal-900/30"
-            >
-              <DiyIcon class="h-5 w-5 text-teal-600 dark:text-teal-400" />
-            </div>
-            <div>
-              <h3 class="font-semibold text-gray-800 dark:text-white">{m.hero_diy_title()}</h3>
-              <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                {m.hero_diy_description()}
-              </p>
-            </div>
-          </a>
-
-          <a
-            href="https://api.openshock.app/scalar/viewer"
-            target="_blank"
-            rel="noopener"
-            class="group bg-card ring-foreground/10 hover:bg-accent/50 flex flex-col gap-4 rounded-xl p-4 text-left ring-1 transition duration-300"
-          >
-            <div
-              class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 dark:bg-violet-900/30"
-            >
-              <CodeIcon class="h-5 w-5 text-violet-500 dark:text-violet-400" />
-            </div>
-            <div>
-              <h3 class="font-semibold text-gray-800 dark:text-white">{m.hero_api_title()}</h3>
-              <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                {m.hero_api_description()}
-              </p>
-            </div>
-          </a>
+              <div>
+                <div class="flex items-center gap-3">
+                  <div
+                    class="bg-primary/10 text-primary ring-primary/20 flex size-9 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset"
+                  >
+                    <item.icon class="size-[18px]" aria-hidden="true" />
+                  </div>
+                  <h3 class="text-foreground font-semibold">{item.title}</h3>
+                </div>
+                <p class="text-muted-foreground mt-3 text-sm">{item.description}</p>
+              </div>
+              <div
+                class="border-foreground/5 text-muted-foreground group-hover:text-foreground mt-auto flex items-center justify-between border-t pt-3 text-xs transition-colors"
+              >
+                <span class="text-primary font-medium">{item.linkLabel}</span>
+                <ArrowUpRight
+                  class="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </div>
+            </a>
+          {/each}
         </div>
       </div>
     </div>
