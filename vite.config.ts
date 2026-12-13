@@ -30,9 +30,12 @@ function getGitHash() {
 const commitHash = getGitHash();
 
 // SvelteKit's CSP only hashes the scripts it injects itself, so allow-list app.html's inline
-// scripts (the pre-paint theme script) by hashing them here.
+// scripts (the pre-paint theme script) by hashing them here. Browsers normalize CRLF and lone CR
+// to LF before hashing, so do the same, or a Windows checkout (core.autocrlf) blocks the script.
 const appHtmlScriptHashes = [
-  ...readFileSync('src/app.html', 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g),
+  ...readFileSync('src/app.html', 'utf8')
+    .replace(/\r\n?/g, '\n')
+    .matchAll(/<script>([\s\S]*?)<\/script>/g),
 ].map(([, code]) => `sha256-${createHash('sha256').update(code!).digest('base64')}` as const);
 
 export default defineConfig(({ mode }) => {
@@ -53,25 +56,20 @@ export default defineConfig(({ mode }) => {
         adapter: adapter(),
         csp: {
           mode: 'hash',
+          // Only origins the site actually talks to. The meta-tag CSP cannot carry
+          // frame-ancestors, so clickjacking protection lives in static/_headers.
           directives: {
             'default-src': ['self'],
             'connect-src': [
               'self',
-              'https://*.openshock.app',
-              'https://*.openshock.org',
-              'https://github.com',
-              'https://api.github.com',
-              'https://cloudflareinsights.com',
-              'https://modrinth.com',
+              'https://repo.openshock.org' /* desktop module list */,
+              'https://cloudflareinsights.com' /* Web Analytics beacon */,
             ],
             'img-src': [
               'self',
               'data:',
-              'https://*.openshock.app',
               'https://openshock.org',
-              'https://*.openshock.org',
-              'https://github.com',
-              'https://avatars.githubusercontent.com',
+              'https://*.openshock.org' /* module icons from the desktop repo */,
             ],
             'script-src': ['self', 'https://static.cloudflareinsights.com', ...appHtmlScriptHashes],
             'style-src': [
@@ -79,6 +77,11 @@ export default defineConfig(({ mode }) => {
               'unsafe-inline' /* inline style attributes (e.g. data-sveltekit wrapper) */,
             ],
             'font-src': ['self'],
+            // Not covered by default-src: without these, injected markup could rebase
+            // relative URLs or post forms to another origin.
+            'base-uri': ['self'],
+            'form-action': ['self'],
+            'object-src': ['none'],
           },
         },
       }),
