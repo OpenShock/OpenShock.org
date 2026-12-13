@@ -16,14 +16,22 @@ env:
 
 permissions:
   contents: read
+
+# A new push to the same branch or PR makes the older run pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           lfs: true # images and the 3D hub model are stored in Git LFS
+          persist-credentials: false # later steps never push, so don't leave the token on disk
 
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -37,6 +45,20 @@ jobs:
 
       - name: Install dependencies (include dev deps)
         run: pnpm install --frozen-lockfile --strict-peer-dependencies
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type check
+        run: pnpm check
+
+      - name: Install Playwright browser
+        run: pnpm exec playwright install --with-deps chromium-headless-shell
+
+      - name: Test
+        run: pnpm test
+        env:
+          NODE_ENV: test # the workflow-level production value would leak into Vitest
 
       - name: Build
         run: pnpm build
