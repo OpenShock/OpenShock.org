@@ -32,6 +32,7 @@
             <a
               href="https://github.com/OpenShock"
               target="_blank"
+              rel="external noopener"
               aria-label="GitHub"
               class="flex h-9 w-9 items-center justify-center rounded-full border border-gray-300/60 dark:border-gray-700/60 text-gray-500 dark:text-gray-400 transition hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary"
             >
@@ -40,6 +41,7 @@
             <a
               href="https://discord.gg/OpenShock"
               target="_blank"
+              rel="external noopener"
               aria-label="Discord"
               class="flex h-9 w-9 items-center justify-center rounded-full border border-gray-300/60 dark:border-gray-700/60 text-gray-500 dark:text-gray-400 transition hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary"
             >
@@ -48,6 +50,7 @@
             <a
               href="https://x.com/OpenShockORG"
               target="_blank"
+              rel="external noopener"
               aria-label="X (Twitter)"
               class="flex h-9 w-9 items-center justify-center rounded-full border border-gray-300/60 dark:border-gray-700/60 text-gray-500 dark:text-gray-400 transition hover:border-primary hover:text-primary dark:hover:border-primary dark:hover:text-primary"
             >
@@ -76,7 +79,12 @@
             </li>
 
             <li>
-              <a href="https://openshock.app" target="_blank" class="transition hover:text-primary">
+              <a
+                href="https://openshock.app"
+                target="_blank"
+                rel="external noopener"
+                class="transition hover:text-primary"
+              >
                 OpenShock.app
               </a>
             </li>
@@ -93,6 +101,7 @@
               <a
                 href="https://wiki.openshock.org"
                 target="_blank"
+                rel="external noopener"
                 class="transition hover:text-primary"
               >
                 Wiki / Docs
@@ -102,6 +111,7 @@
               <a
                 href="https://github.com/OpenShock"
                 target="_blank"
+                rel="external noopener"
                 class="transition hover:text-primary"
               >
                 GitHub
@@ -111,6 +121,7 @@
               <a
                 href="https://discord.gg/OpenShock"
                 target="_blank"
+                rel="external noopener"
                 class="transition hover:text-primary"
               >
                 Discord
@@ -120,6 +131,7 @@
               <a
                 href="https://x.com/OpenShockORG"
                 target="_blank"
+                rel="external noopener"
                 class="transition hover:text-primary"
               >
                 X (Twitter)
@@ -138,6 +150,7 @@
               <a
                 href="https://openshock.org/tos"
                 target="_blank"
+                rel="external noopener"
                 class="transition hover:text-primary"
               >
                 Terms of Use
@@ -147,6 +160,7 @@
               <a
                 href="https://openshock.org/pp"
                 target="_blank"
+                rel="external noopener"
                 class="transition hover:text-primary"
               >
                 Privacy Policy
@@ -156,6 +170,7 @@
               <a
                 href="https://wiki.openshock.org/legal/license/"
                 target="_blank"
+                rel="external noopener"
                 class="transition hover:text-primary"
               >
                 AGPL-3.0 License
@@ -174,6 +189,7 @@
         <a
           href="https://cloudflare.com"
           target="_blank"
+          rel="external noopener"
           class="flex items-center gap-2 opacity-60 transition hover:opacity-100"
           title="Sponsored by Cloudflare, Project Alexandria"
         >

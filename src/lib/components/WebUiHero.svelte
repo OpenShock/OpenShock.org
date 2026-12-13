@@ -47,6 +47,7 @@
           href="https://openshock.app"
           aria-label="OpenShock app"
           target="_blank"
+          rel="external noopener"
           class="group overflow-hidden rounded-full border border-zinc-500/10 bg-zinc-500/10 shadow-xl backdrop-blur-md transition hover:scale-110"
         >
           <div

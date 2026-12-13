@@ -119,7 +119,7 @@
                   <a
                     href={currentPartner.link}
                     target="_blank"
-                    rel="external"
+                    rel="external noopener"
                     class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
                   >
                     Visit {currentPartner.name}
@@ -157,7 +157,7 @@
                   <a
                     href={currentPartner.link}
                     target="_blank"
-                    rel="external"
+                    rel="external noopener"
                     class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
                   >
                     Visit {currentPartner.name}

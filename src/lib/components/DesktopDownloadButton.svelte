@@ -7,6 +7,7 @@
 <a
   href="https://github.com/OpenShock/Desktop/releases/latest"
   target="_blank"
+  rel="external noopener"
   class="group inline-flex items-center gap-3 rounded-xl bg-primary px-5 py-3 text-primary-foreground shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40 {className}"
 >
   <WindowsIcon class="size-7" />
