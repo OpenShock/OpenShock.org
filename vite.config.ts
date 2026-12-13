@@ -30,9 +30,12 @@ function getGitHash() {
 const commitHash = getGitHash();
 
 // SvelteKit's CSP only hashes the scripts it injects itself, so allow-list app.html's inline
-// scripts (the pre-paint theme script) by hashing them here.
+// scripts (the pre-paint theme script) by hashing them here. Browsers normalize CRLF to LF before
+// hashing, so do the same (a Windows checkout with autocrlf has CRLF line endings).
 const appHtmlScriptHashes = [
-  ...readFileSync('src/app.html', 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g),
+  ...readFileSync('src/app.html', 'utf8')
+    .replace(/\r\n?/g, '\n')
+    .matchAll(/<script>([\s\S]*?)<\/script>/g),
 ].map(([, code]) => `sha256-${createHash('sha256').update(code!).digest('base64')}` as const);
 
 export default defineConfig(({ mode }) => {
