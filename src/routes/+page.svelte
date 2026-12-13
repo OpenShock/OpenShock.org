@@ -4,9 +4,12 @@
   import Hardware from '#lib/components/Hardware.svelte';
   import HeroSection from '#lib/components/HeroSection.svelte';
   import OpenShockDesktop from '#lib/components/OpenShockDesktop.svelte';
+  import PageMeta from '#lib/components/PageMeta.svelte';
   import Partners from '#lib/components/Partners.svelte';
   import WebUiHero from '#lib/components/WebUiHero.svelte';
 </script>
+
+<PageMeta />
 
 <main class="mb-40 space-y-32 md:space-y-44">
   <HeroSection />

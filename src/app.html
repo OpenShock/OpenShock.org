@@ -9,22 +9,23 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/branding/Icon/Icon32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/branding/Icon/Icon16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/branding/Icon/Icon512.png" />
-    <meta
-      name="description"
-      content="OpenShock is an open-source platform designed to control various shocking devices over the internet, catering to all your masochistic needs!"
-    />
-    <title>OpenShock</title>
+    <meta name="theme-color" content="#e14a6d" />
+    <!-- Title, description, canonical and link-preview tags come from PageMeta.svelte per page. -->
     %sveltekit.head%
 
     <!-- Apply a saved light mode before first paint (mode-watcher's own head script is disabled,
          this one is allow-listed by hash in vite.config.ts). Keep the key in sync with mode-watcher. -->
     <script>
-      if (localStorage.getItem('mode-watcher-mode') === 'light') {
-        document.documentElement.classList.remove('dark');
-        document.documentElement.style.colorScheme = 'light';
-      } else {
-        // Default to dark. Without a stored value, mode-watcher would fall back to "system".
-        localStorage.setItem('mode-watcher-mode', 'dark');
+      try {
+        if (localStorage.getItem('mode-watcher-mode') === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.style.colorScheme = 'light';
+        } else {
+          // Default to dark. Without a stored value, mode-watcher would fall back to "system".
+          localStorage.setItem('mode-watcher-mode', 'dark');
+        }
+      } catch {
+        // Storage is blocked (privacy mode, sandboxed iframe): keep the dark default.
       }
     </script>
   </head>
