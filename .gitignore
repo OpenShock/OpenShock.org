@@ -17,10 +17,14 @@ Thumbs.db
 # IDE
 .idea
 
-# Env
-.env*.local
+# Env and local secrets (Cloudflare reads .dev.vars in wrangler dev)
+.env
+.env.*
+!.env.example
+.dev.vars*
 
 # Vite
+.vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
