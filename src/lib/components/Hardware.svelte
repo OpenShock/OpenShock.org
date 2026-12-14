@@ -42,7 +42,7 @@
             <a
               href={link.href}
               target="_blank"
-              rel="noopener"
+              rel="external noopener"
               class="group border-foreground/10 bg-card hover:border-primary/35 hover:shadow-primary/40 focus-visible:border-primary/50 focus-visible:ring-primary/40 flex items-center gap-4 rounded-xl border p-4 transition duration-300 hover:shadow-[0_8px_30px_-10px] focus-visible:ring-2 focus-visible:outline-none"
             >
               <div

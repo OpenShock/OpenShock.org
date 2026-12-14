@@ -235,11 +235,22 @@
           GitHub and let us know!
         </p>
         <div class="flex flex-col gap-4 sm:flex-row sm:justify-center">
-          <Button href="https://github.com/openShock" target="_blank" size="lg">
+          <Button
+            href="https://github.com/openShock"
+            target="_blank"
+            rel="external noopener"
+            size="lg"
+          >
             <GithubIcon class="h-5 w-5" />
             Submit on GitHub
           </Button>
-          <Button href="https://discord.gg/OpenShock" target="_blank" variant="outline" size="lg">
+          <Button
+            href="https://discord.gg/OpenShock"
+            target="_blank"
+            rel="external noopener"
+            variant="outline"
+            size="lg"
+          >
             <DiscordIcon class="h-5 w-5" />
             Let us know on Discord
           </Button>

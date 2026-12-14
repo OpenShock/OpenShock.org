@@ -12,18 +12,11 @@ export interface RepoModule {
   name: string;
   description: string;
   sourceUrl: string;
+  /** Empty when the repository did not provide a usable https: icon URL. */
   iconUrl: string;
   versions: Record<string, RepoModuleVersion>;
   /** Highest version, preferring stable releases over pre-releases. */
   latestVersion?: string;
-}
-
-interface RepoResponse {
-  name: string;
-  id: string;
-  author: string;
-  homepage: string;
-  modules: Record<string, Omit<RepoModule, 'id' | 'latestVersion'>>;
 }
 
 function parseVersion(v: string): { nums: number[]; pre: string } {
@@ -75,15 +68,67 @@ function pickLatestVersion(versions: string[]): string | undefined {
   return [...versions].sort(compareVersions).at(-1);
 }
 
+const FETCH_TIMEOUT_MS = 10_000;
+
+/**
+ * Returns the URL if it is an absolute https: URL, otherwise null. Repository data ends up in
+ * href/src attributes, so anything else (javascript:, data:, relative paths) is rejected.
+ */
+export function safeHttpsUrl(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** Validates one module entry from the repository, or returns null if it is unusable. */
+function parseModule(id: string, raw: unknown): RepoModule | null {
+  if (!isRecord(raw) || typeof raw.name !== 'string' || !isRecord(raw.versions)) return null;
+
+  const sourceUrl = safeHttpsUrl(raw.sourceUrl);
+  if (!sourceUrl) return null;
+
+  const versions: Record<string, RepoModuleVersion> = {};
+  for (const [version, v] of Object.entries(raw.versions)) {
+    if (!isRecord(v)) continue;
+    const url = safeHttpsUrl(v.url);
+    const releaseUrl = safeHttpsUrl(v.releaseUrl);
+    if (!url || !releaseUrl || typeof v.sha256Hash !== 'string') continue;
+    versions[version] = {
+      url,
+      releaseUrl,
+      sha256Hash: v.sha256Hash,
+      changelogUrl: safeHttpsUrl(v.changelogUrl),
+    };
+  }
+
+  return {
+    id,
+    name: raw.name,
+    description: typeof raw.description === 'string' ? raw.description : '',
+    sourceUrl,
+    iconUrl: safeHttpsUrl(raw.iconUrl) ?? '',
+    versions,
+    latestVersion: pickLatestVersion(Object.keys(versions)),
+  };
+}
+
 export async function fetchDesktopModules(fetchFn: typeof fetch = fetch): Promise<RepoModule[]> {
-  const res = await fetchFn(REPO_URL);
+  const res = await fetchFn(REPO_URL, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
   if (!res.ok) throw new Error(`Module repository responded with ${res.status}`);
-  const data: RepoResponse = await res.json();
+  const data: unknown = await res.json();
+  if (!isRecord(data) || !isRecord(data.modules)) {
+    throw new Error('Module repository returned an unexpected payload');
+  }
   return Object.entries(data.modules)
-    .map(([id, mod]) => ({
-      id,
-      ...mod,
-      latestVersion: pickLatestVersion(Object.keys(mod.versions)),
-    }))
+    .map(([id, mod]) => parseModule(id, mod))
+    .filter((mod): mod is RepoModule => mod !== null)
     .sort((a, b) => a.name.localeCompare(b.name));
 }

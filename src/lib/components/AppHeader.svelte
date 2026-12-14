@@ -105,7 +105,7 @@
                   href={link.href}
                   class="hover:text-primary inline-flex items-center gap-1.5 transition"
                   target={link.external ? '_blank' : undefined}
-                  rel={link.external ? 'noopener' : undefined}
+                  rel={link.external ? 'external noopener' : undefined}
                   onclick={closeNav}
                 >
                   <Icon class="size-4" />
@@ -123,7 +123,7 @@
                 href={link.href}
                 class="hover:bg-muted hover:text-primary rounded-full p-2 transition"
                 target={link.external ? '_blank' : undefined}
-                rel={link.external ? 'noopener' : undefined}
+                rel={link.external ? 'external noopener' : undefined}
                 aria-label={link.label}
                 onclick={closeNav}
               >
@@ -180,7 +180,7 @@
                 href={link.href}
                 class="hover:text-primary hover:bg-muted flex items-center gap-2 rounded-md px-4 py-2 transition"
                 target={link.external ? '_blank' : undefined}
-                rel={link.external ? 'noopener' : undefined}
+                rel={link.external ? 'external noopener' : undefined}
                 onclick={closeNav}
               >
                 <Icon class="size-5" />

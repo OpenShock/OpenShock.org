@@ -116,7 +116,7 @@
                   <a
                     href={currentPartner.link}
                     target="_blank"
-                    rel="external"
+                    rel="external noopener"
                     class="text-primary mt-4 inline-flex items-center gap-2 text-sm font-semibold hover:underline"
                   >
                     {m.partners_visit({ name: currentPartner.name })}
@@ -153,7 +153,7 @@
                   <a
                     href={currentPartner.link}
                     target="_blank"
-                    rel="external"
+                    rel="external noopener"
                     class="text-primary mt-4 inline-flex items-center gap-2 text-sm font-semibold hover:underline"
                   >
                     {m.partners_visit({ name: currentPartner.name })}

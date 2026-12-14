@@ -13,6 +13,7 @@
   import DesktopDownloadButton from '#lib/components/DesktopDownloadButton.svelte';
   import ElectricBackground from '#lib/components/ElectricBackground.svelte';
   import GithubIcon from '#lib/components/icons/GithubIcon.svelte';
+  import PageMeta from '#lib/components/PageMeta.svelte';
   import { Button } from '@openshock/svelte-core/components/ui/button';
   import { type RepoModule, fetchDesktopModules } from '#lib/data/desktopRepo.js';
   import { onMount } from 'svelte';
@@ -74,10 +75,10 @@
   ];
 </script>
 
-<svelte:head>
-  <title>{m.desktop_meta_title()}</title>
-  <meta name="description" content={m.desktop_meta_description()} />
-</svelte:head>
+<!-- Module cards link to external repository URLs, so resolve() does not apply. -->
+<!-- eslint-disable svelte/no-navigation-without-resolve -->
+
+<PageMeta title={m.desktop_meta_title()} description={m.desktop_meta_description()} />
 
 <main class="mb-40">
   <!-- Hero -->
@@ -109,6 +110,7 @@
           <Button
             href="https://github.com/OpenShock/Desktop"
             target="_blank"
+            rel="external noopener"
             variant="outline"
             size="lg"
             class="h-14 px-5"
@@ -213,14 +215,18 @@
             <a
               href={mod.sourceUrl}
               target="_blank"
-              rel="noopener"
+              rel="external noopener"
               class="group bg-card ring-foreground/10 hover:ring-foreground/20 flex flex-col gap-4 rounded-xl p-5 ring-1 transition"
             >
               <div class="flex items-start gap-4">
                 <div
                   class="bg-accent/50 ring-foreground/10 flex size-11 shrink-0 items-center justify-center rounded-lg ring-1"
                 >
-                  <img src={mod.iconUrl} alt={mod.name} loading="lazy" class="size-6" />
+                  {#if mod.iconUrl}
+                    <img src={mod.iconUrl} alt={mod.name} loading="lazy" class="size-6" />
+                  {:else}
+                    <Puzzle class="text-muted-foreground size-6" aria-hidden="true" />
+                  {/if}
                 </div>
                 <div class="min-w-0">
                   <div class="flex items-center gap-2">
@@ -294,6 +300,7 @@
           <Button
             href="https://github.com/OpenShock/Desktop"
             target="_blank"
+            rel="external noopener"
             variant="outline"
             size="lg"
             class="h-14 px-5"

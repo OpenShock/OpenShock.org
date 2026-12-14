@@ -139,5 +139,13 @@
   "footer_license": "AGPL-3.0 License",
   "footer_copyright": "AGPL-3.0 OpenShock Team {{year}}",
   "footer_sponsored_by": "Sponsored by",
-  "footer_sponsor_title": "Sponsored by Cloudflare, Project Alexandria"
+  "footer_sponsor_title": "Sponsored by Cloudflare, Project Alexandria",
+  "error_title_not_found": "Page not found",
+  "error_title_generic": "Something went wrong",
+  "error_heading_not_found": "No signal on this channel",
+  "error_heading_generic": "Something short-circuited",
+  "error_text_not_found": "The page you're looking for doesn't exist or has moved.",
+  "error_text_generic": "An unexpected error happened. Please try again in a moment.",
+  "error_back_home": "Back to home",
+  "error_ask_discord": "Ask on Discord"
 }

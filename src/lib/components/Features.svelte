@@ -254,7 +254,7 @@
       <a
         href="https://github.com/OpenShock"
         target="_blank"
-        rel="noopener"
+        rel="external noopener"
         class="{tile} from-primary/15 via-card to-card hover:border-primary/50 focus-visible:ring-primary/40 justify-between bg-linear-to-br focus-visible:ring-2 focus-visible:outline-none"
       >
         <div>

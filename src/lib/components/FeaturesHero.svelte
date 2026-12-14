@@ -17,7 +17,12 @@
         {m.integrations_disclaimer()}
       </p>
       <div class="mt-12 grid grid-cols-2 sm:grid-cols-4">
-        <a class="p-4" target="_blank" href="https://github.com/OpenShock/ShockOSC">
+        <a
+          class="p-4"
+          target="_blank"
+          rel="external noopener"
+          href="https://github.com/OpenShock/ShockOSC"
+        >
           <img
             src={asset('images/games/VRC_Logo.png')}
             class="mx-auto h-12 w-auto"
@@ -27,7 +32,12 @@
             height=""
           />
         </a>
-        <a class="p-4 grayscale" target="_blank" href="https://github.com/OpenShock/ShockOSC">
+        <a
+          class="p-4 grayscale"
+          target="_blank"
+          rel="external noopener"
+          href="https://github.com/OpenShock/ShockOSC"
+        >
           <img
             src={asset('images/games/CVR-white-small.png')}
             class="mx-auto h-12 w-auto"
@@ -40,6 +50,7 @@
         <a
           class="flex p-4 grayscale transition duration-200 hover:grayscale-0"
           target="_blank"
+          rel="external noopener"
           href="https://modrinth.com/mod/shockcraft"
         >
           <img
@@ -51,7 +62,12 @@
             height=""
           />
         </a>
-        <a class="flex p-4" target="_blank" href="https://github.com/OpenShock/DiscordBot">
+        <a
+          class="flex p-4"
+          target="_blank"
+          rel="external noopener"
+          href="https://github.com/OpenShock/DiscordBot"
+        >
           <img
             src={asset('images/games/discord-logo-white.svg')}
             class="m-auto h-8 w-auto"

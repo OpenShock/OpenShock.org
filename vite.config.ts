@@ -92,30 +92,28 @@ const sveltekitConfig: KitConfigParam = {
     mode: 'hash',
     directives: {
       'default-src': ['self'],
+      // Only origins the site actually talks to. The meta-tag CSP cannot carry
+      // frame-ancestors, so clickjacking protection lives in the root _headers file.
       'connect-src': [
         'self',
-        'https://*.openshock.app',
-        'https://*.openshock.org',
-        'https://github.com',
-        'https://api.github.com',
-        'https://cloudflareinsights.com',
-        'https://modrinth.com',
+        'https://repo.openshock.org', // desktop module list
+        'https://cloudflareinsights.com', // Web Analytics beacon
       ],
       'img-src': [
         'self',
         'data:',
-        'https://*.openshock.app',
         'https://openshock.org',
-        'https://*.openshock.org',
-        'https://github.com',
-        'https://avatars.githubusercontent.com',
+        'https://*.openshock.org', // module icons from the desktop repo
       ],
       'script-src': ['self', 'https://static.cloudflareinsights.com'],
       // inline style attributes (e.g. the data-sveltekit wrapper)
       'style-src': ['self', 'unsafe-inline'],
       'font-src': ['self'],
-      'object-src': ['none'],
+      // Not covered by default-src: without these, injected markup could rebase
+      // relative URLs or post forms to another origin.
       'base-uri': ['self'],
+      'form-action': ['self'],
+      'object-src': ['none'],
     } as CspDirectives,
   },
   paths: {
