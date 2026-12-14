@@ -15,4 +15,7 @@
   "observability": {
     "enabled": true,
   },
+  // Non-production branches deploy with `wrangler preview`, which requires this block (it can
+  // stay empty; assets and compatibility settings are inherited from the top level).
+  "previews": {},
 }
