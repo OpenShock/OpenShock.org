@@ -153,7 +153,7 @@ export function desktopEmbed(options: LocaleOption = {}): DiscordEmbed {
   return buildEmbed({
     title: 'OpenShock Desktop',
     description: m.desktop_meta_description({}, options),
-    image: '/images/desktop/screenshot.webp',
+    image: '/images/landing.webp',
     imageAlt: m.desktop_screenshot_alt({}, options),
     buttons: [
       linkButton(
