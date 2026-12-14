@@ -13,6 +13,8 @@
   "platformAutomerge": false,
   "updateNotScheduled": false,
   "postUpdateOptions": ["pnpmDedupe"],
+  "cloneSubmodules": true,
+  "cloneSubmodulesFilter": ["packages/svelte-core"],
   "customManagers": [
     {
       "customType": "regex",

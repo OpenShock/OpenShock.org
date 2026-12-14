@@ -1,134 +1,205 @@
+/// <reference types="vitest/config" />
+import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import adapterCloudflare from '@sveltejs/adapter-cloudflare';
 import adapterNode from '@sveltejs/adapter-node';
-/// <reference types="vitest/config" />
-import { enhancedImages } from '@sveltejs/enhanced-img';
-import { sveltekit } from '@sveltejs/kit/vite';
+import { type Config as KitConfig, sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
-import { playwright } from '@vitest/browser-playwright';
 import * as child_process from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { env } from 'node:process';
 import license from 'rollup-plugin-license';
-import { type PluginOption, defineConfig } from 'vite';
+import { type Plugin, type PluginOption, type UserConfig, defineConfig } from 'vite';
+import devtoolsJson from 'vite-plugin-devtools-json';
 
-const isGithubActions = process.env.GITHUB_ACTIONS === 'true';
-const isCloudflare = process.env.CF_PAGES === '1';
-const isDocker = process.env.DOCKER === 'true';
+type KitConfigParam = Parameters<typeof sveltekit>[0];
 
-// Use the appropriate adapter
-const adapter = isCloudflare ? adapterCloudflare : adapterNode;
+// CspDirectives itself isn't exported by @sveltejs/kit — derive it from the
+// (exported) KitConfig type instead of duplicating its shape here.
+type CspDirectives = NonNullable<NonNullable<KitConfig['csp']>['directives']>;
 
-function getGitHash() {
-  if (isGithubActions) return process.env.GITHUB_SHA;
-  if (isCloudflare) return process.env.CF_COMMIT_SHA;
-  if (isDocker) return process.env.GIT_COMMIT_SHA;
+function jsBannerPlugin(banner: string): Plugin {
+  // Matches preserved/legal comment markers that OXC's minifier strips when
+  // `output.comments.legal === false`: `/*!` starts, plus `@license`,
+  // `@preserve`, and `@cc_on` JSDoc annotations.
+  const LEGAL_COMMENT_RE = /\/\*!|@(?:license|preserve|cc_on)\b/;
+  const modulesWithLegal = new Set<string>();
+
+  return {
+    name: 'js-banner',
+    enforce: 'post',
+    buildStart() {
+      modulesWithLegal.clear();
+    },
+    transform(code, id) {
+      if (LEGAL_COMMENT_RE.test(code)) {
+        modulesWithLegal.add(id);
+      }
+      return null;
+    },
+    generateBundle(_, bundle) {
+      for (const chunk of Object.values(bundle)) {
+        if (chunk.type !== 'chunk') continue;
+        const hasLegal = Object.keys(chunk.modules).some((id) => modulesWithLegal.has(id));
+        if (hasLegal) {
+          chunk.code = banner + '\n' + chunk.code;
+          // The banner adds one generated line — shift the sourcemap mappings down
+          // by one to match (a leading ';' is an empty line in the VLQ encoding).
+          if (chunk.map) {
+            chunk.map.mappings = ';' + chunk.map.mappings;
+          }
+        }
+      }
+    },
+  };
+}
+
+const isTruthy = (value?: string) => value === 'true' || value === '1';
+
+// ---------------------------------------------------------------------------
+// SvelteKit configuration. SvelteKit 3 no longer reads svelte.config.js; the
+// config is passed to the sveltekit() plugin instead.
+// ---------------------------------------------------------------------------
+
+// Determine if we are running on Cloudflare (Pages or Workers Builds)
+const isGithubActions = isTruthy(env.GITHUB_ACTIONS);
+const isCloudflarePages = isTruthy(env.CF_PAGES);
+const isCloudflareWorkers = isTruthy(env.WORKERS_CI);
+const isCloudflare = isCloudflarePages || isCloudflareWorkers;
+const isDocker = isTruthy(env.DOCKER);
+
+function getGitHash(): string | undefined {
+  if (isGithubActions) return env.GITHUB_SHA;
+  if (isCloudflarePages) return env.CF_PAGES_COMMIT_SHA;
+  if (isCloudflareWorkers) return env.WORKERS_CI_COMMIT_SHA;
+  if (isDocker) return env.GIT_COMMIT_SHA;
 
   return child_process.execSync('git rev-parse HEAD').toString().trim();
 }
 
 const commitHash = getGitHash();
 
-// SvelteKit's CSP only hashes the scripts it injects itself, so allow-list app.html's inline
-// scripts (the pre-paint theme script) by hashing them here. Browsers normalize CRLF and lone CR
-// to LF before hashing, so do the same, or a Windows checkout (core.autocrlf) blocks the script.
-const appHtmlScriptHashes = [
-  ...readFileSync('src/app.html', 'utf8')
-    .replace(/\r\n?/g, '\n')
-    .matchAll(/<script>([\s\S]*?)<\/script>/g),
-].map(([, code]) => `sha256-${createHash('sha256').update(code!).digest('base64')}` as const);
+// kit options sit at the top level here — the only layout difference to svelte.config.js.
+const sveltekitConfig: KitConfigParam = {
+  preprocess: vitePreprocess(),
+  compilerOptions: {
+    runes: true,
+  },
+  // Use the appropriate adapter
+  adapter: isCloudflare ? adapterCloudflare() : adapterNode(),
+  csp: {
+    // Every page is prerendered (see src/routes/+layout.ts), so the CSP ships as a
+    // <meta> tag and has to use hashes — a nonce can't be fixed at build time.
+    mode: 'hash',
+    directives: {
+      'default-src': ['self'],
+      // Only origins the site actually talks to. The meta-tag CSP cannot carry
+      // frame-ancestors, so clickjacking protection lives in the root _headers file.
+      'connect-src': [
+        'self',
+        'https://repo.openshock.org', // desktop module list
+        'https://cloudflareinsights.com', // Web Analytics beacon
+      ],
+      'img-src': [
+        'self',
+        'data:',
+        'https://openshock.org',
+        'https://*.openshock.org', // module icons from the desktop repo
+      ],
+      'script-src': ['self', 'https://static.cloudflareinsights.com'],
+      // inline style attributes (e.g. the data-sveltekit wrapper)
+      'style-src': ['self', 'unsafe-inline'],
+      'font-src': ['self'],
+      // Not covered by default-src: without these, injected markup could rebase
+      // relative URLs or post forms to another origin.
+      'base-uri': ['self'],
+      'form-action': ['self'],
+      'object-src': ['none'],
+    } as CspDirectives,
+  },
+  paths: {
+    // `url.origin` while prerendering. Absolute links to it (the hreflang alternates in
+    // +layout.svelte) are crawled too, which is how every locale's copy of each page is built.
+    origin: 'https://openshock.org',
+  },
+  version: {
+    name: commitHash,
+  },
+};
 
 export default defineConfig(({ mode }) => {
-  const isProduction = mode === 'production';
-
   return {
     build: {
-      target: 'es2022',
+      rolldownOptions: {
+        output: {
+          comments: { legal: false },
+        },
+        optimization: {
+          inlineConst: { pass: 2 },
+        },
+        treeshake:
+          mode === 'production'
+            ? { manualPureFunctions: ['console.log', 'console.debug', 'console.trace'] }
+            : undefined,
+      },
     },
     plugins: [
-      enhancedImages(),
+      jsBannerPlugin('/*! For licenses information, see LICENSES.txt */'),
       tailwindcss(),
-      sveltekit({
-        preprocess: vitePreprocess(),
-        inspector: mode === 'development',
-        compilerOptions: { runes: true, modernAst: true },
-        version: { name: commitHash },
-        adapter: adapter(),
-        csp: {
-          mode: 'hash',
-          // Only origins the site actually talks to. The meta-tag CSP cannot carry
-          // frame-ancestors, so clickjacking protection lives in static/_headers.
-          directives: {
-            'default-src': ['self'],
-            'connect-src': [
-              'self',
-              'https://repo.openshock.org' /* desktop module list */,
-              'https://cloudflareinsights.com' /* Web Analytics beacon */,
-            ],
-            'img-src': [
-              'self',
-              'data:',
-              'https://openshock.org',
-              'https://*.openshock.org' /* module icons from the desktop repo */,
-            ],
-            'script-src': ['self', 'https://static.cloudflareinsights.com', ...appHtmlScriptHashes],
-            'style-src': [
-              'self',
-              'unsafe-inline' /* inline style attributes (e.g. data-sveltekit wrapper) */,
-            ],
-            'font-src': ['self'],
-            // Not covered by default-src: without these, injected markup could rebase
-            // relative URLs or post forms to another origin.
-            'base-uri': ['self'],
-            'form-action': ['self'],
-            'object-src': ['none'],
-          },
-        },
+      sveltekit(sveltekitConfig),
+      // Options live in project.inlang/paraglide.config.ts, shared with the `paraglide-js` CLI.
+      paraglideVitePlugin({ project: './project.inlang' }),
+      // svelte-core's own catalog, so its messages recompile in dev and build too. `outdir` is
+      // explicit because the plugin resolves the config file's relative outdir against this root.
+      paraglideVitePlugin({
+        project: './packages/svelte-core/project.inlang',
+        outdir: './packages/svelte-core/src/lib/paraglide',
       }),
-
+      devtoolsJson(),
       license({
         thirdParty: {
           includePrivate: true,
           includeSelf: true,
           multipleVersions: true,
           output: {
-            file: './.svelte-kit/output/client/LICENSES.txt' /* TODO: This seems like a hack, check if theres a better way... */,
+            file: './.svelte-kit/output/client/LICENSES.txt', // TODO: This seems like a hack, check if theres a better way...
           },
         },
-      }) as PluginOption,
+      }) as PluginOption, // TODO: Figure out why typescript thinks this is incompatible ("as PluginOption" is mandatory for svelte check to succeed)
     ],
+    server: {
+      forwardConsole: true,
+      // `@openshock/svelte-core` is a workspace package consumed from source. pnpm
+      // symlinks it into node_modules, but Vite resolves symlinks to their real path
+      // (packages/svelte-core/src/...), which falls outside SvelteKit's default
+      // fs.allow list. Allow the package dir so its source modules can be served.
+      fs: { allow: ['./packages/svelte-core'] },
+    },
     test: {
+      // A test that runs no assertions fails instead of silently passing.
       expect: { requireAssertions: true },
       projects: [
         {
-          extends: './vite.config.ts',
+          extends: true,
           test: {
-            name: 'client',
-            browser: {
-              enabled: true,
-              provider: playwright(),
-              instances: [{ browser: 'chromium', headless: true }],
-            },
-            include: ['src/**/*.svelte.{test,spec}.{js,ts}'],
-            exclude: ['src/lib/server/**'],
+            name: 'unit',
+            environment: 'node',
+            include: ['src/**/*.{test,spec}.{js,ts}'],
+            exclude: ['src/**/*.{test,spec}.{component,svelte}.{js,ts}'],
           },
         },
         {
-          extends: './vite.config.ts',
+          extends: true,
+          // Resolve Svelte to its browser (client) build so that `mount` and
+          // other client-only APIs are available in the jsdom test environment.
+          resolve: { conditions: ['browser', 'module', 'svelte', 'development', 'production'] },
           test: {
-            name: 'server',
-            environment: 'node',
-            include: ['src/**/*.{test,spec}.{js,ts}'],
-            exclude: ['src/**/*.svelte.{test,spec}.{js,ts}'],
+            name: 'components',
+            environment: 'jsdom',
+            include: ['src/**/*.{test,spec}.{component,svelte}.{js,ts}'],
+            setupFiles: ['./vitest.setup.ts'],
           },
         },
       ],
     },
-    esbuild: {
-      legalComments: 'none',
-      banner: '/*! For licenses information, see LICENSES.txt */',
-      drop: isProduction ? ['debugger'] : [],
-      pure: isProduction ? ['console.log', 'console.debug', 'console.trace'] : [],
-    },
-  };
+  } satisfies UserConfig;
 });

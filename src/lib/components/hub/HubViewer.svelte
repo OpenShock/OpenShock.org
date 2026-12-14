@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Hand, Package, PackageOpen } from '@lucide/svelte';
   import { asset } from '$app/paths';
+  import { m } from '#lib/paraglide/messages.js';
   import { onMount } from 'svelte';
   import type HubCanvasComponent from './HubCanvas.svelte';
 
@@ -36,17 +37,17 @@
 
 <div
   bind:this={container}
-  class="relative aspect-4/3 w-full overflow-hidden rounded-2xl border border-foreground/10 bg-card/40"
+  class="border-foreground/10 bg-card/40 relative aspect-4/3 w-full overflow-hidden rounded-2xl border"
 >
   <!-- soft brand glow behind the model -->
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute top-1/2 left-1/2 h-2/3 w-2/3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-[90px]"
+    class="bg-primary/20 pointer-events-none absolute top-1/2 left-1/2 h-2/3 w-2/3 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px]"
   ></div>
 
   <img
     src={asset('images/OpenShockCoreV2CasePink.webp')}
-    alt="The OpenShock Hub in its pink 3D-printed case"
+    alt={m.hardware_poster_alt()}
     aria-hidden={loaded}
     loading="lazy"
     class="absolute inset-0 m-auto h-3/4 w-3/4 object-contain transition-opacity duration-700 {loaded
@@ -57,7 +58,7 @@
   {#if HubCanvas}
     <div
       role="img"
-      aria-label="Interactive 3D model of the OpenShock Hub, drag to rotate"
+      aria-label={m.hardware_viewer_label()}
       class="absolute inset-0 cursor-grab transition-opacity duration-700 active:cursor-grabbing {loaded
         ? 'opacity-100'
         : 'opacity-0'}"
@@ -69,11 +70,11 @@
   {#if loaded}
     <div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-4">
       <div
-        class="flex rounded-lg border border-foreground/10 bg-background/70 p-1 text-xs font-medium backdrop-blur-sm"
+        class="border-foreground/10 bg-background/70 flex rounded-lg border p-1 text-xs font-medium backdrop-blur-sm"
         role="group"
-        aria-label="Case view"
+        aria-label={m.hardware_view_label()}
       >
-        {#each [{ value: false, label: 'Closed', icon: Package }, { value: true, label: 'Open', icon: PackageOpen }] as option (option.label)}
+        {#each [{ value: false, label: m.hardware_view_closed(), icon: Package }, { value: true, label: m.hardware_view_open(), icon: PackageOpen }] as option (option.value)}
           <button
             type="button"
             aria-pressed={open === option.value}
@@ -88,9 +89,9 @@
           </button>
         {/each}
       </div>
-      <span class="hidden items-center gap-1.5 text-xs text-muted-foreground sm:flex">
+      <span class="text-muted-foreground hidden items-center gap-1.5 text-xs sm:flex">
         <Hand class="size-3.5" aria-hidden="true" />
-        Drag to rotate
+        {m.hardware_drag_hint()}
       </span>
     </div>
   {/if}

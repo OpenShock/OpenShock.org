@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="%lang%" dir="%dir%" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,21 +13,7 @@
     <!-- Title, description, canonical and link-preview tags come from PageMeta.svelte per page. -->
     %sveltekit.head%
 
-    <!-- Apply a saved light mode before first paint (mode-watcher's own head script is disabled,
-         this one is allow-listed by hash in vite.config.ts). Keep the key in sync with mode-watcher. -->
-    <script>
-      try {
-        if (localStorage.getItem('mode-watcher-mode') === 'light') {
-          document.documentElement.classList.remove('dark');
-          document.documentElement.style.colorScheme = 'light';
-        } else {
-          // Default to dark. Without a stored value, mode-watcher would fall back to "system".
-          localStorage.setItem('mode-watcher-mode', 'dark');
-        }
-      } catch {
-        // Storage is blocked (privacy mode, sandboxed iframe): keep the dark default.
-      }
-    </script>
+    <script src="%sveltekit.assets%/theme-init.js"></script>
   </head>
   <body data-sveltekit-preload-data="hover">
     <div style="display: contents">%sveltekit.body%</div>

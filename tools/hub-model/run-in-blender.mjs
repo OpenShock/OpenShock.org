@@ -1,7 +1,7 @@
 // usage: node run-in-blender.mjs <file.py>   -- runs Python in Blender via the Blender Lab MCP addon (:9876)
 // The script may set `result = {...}`; stdout is captured too.
-import net from 'node:net';
 import fs from 'node:fs';
+import net from 'node:net';
 const code = fs.readFileSync(process.argv[2], 'utf8');
 const s = net.connect(9876, '127.0.0.1', () =>
   s.write(JSON.stringify({ type: 'execute', code, strict_json: false }) + '\0')
@@ -19,4 +19,7 @@ s.on('data', (d) => {
   s.end();
 });
 s.on('error', (e) => console.log('err', e.message));
-s.setTimeout(600000, () => { console.log('timeout'); s.destroy(); });
+s.setTimeout(600000, () => {
+  console.log('timeout');
+  s.destroy();
+});

@@ -1,4 +1,4 @@
-import { SITEMAP_PATHS, absoluteUrl } from '#lib/site.ts';
+import { SITEMAP_PATHS, absoluteUrl } from '#lib/site.js';
 
 export const prerender = true;
 

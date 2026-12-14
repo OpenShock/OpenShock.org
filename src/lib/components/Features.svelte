@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { m } from '#lib/paraglide/messages.js';
   import {
     ArrowUpRight,
     Ban,
@@ -27,29 +28,29 @@
   const mock = 'rounded-xl border border-foreground/10 bg-background/60 p-4 text-xs';
 
   const permissions = [
-    { label: 'Shock', icon: Zap, on: true },
-    { label: 'Vibrate', icon: Waves, on: true },
-    { label: 'Sound', icon: Volume1, on: false },
-    { label: 'Live Control', icon: Radio, on: true },
+    { label: m.features_mock_shock(), icon: Zap, on: true },
+    { label: m.features_mock_vibrate(), icon: Waves, on: true },
+    { label: m.features_mock_sound(), icon: Volume1, on: false },
+    { label: m.features_mock_live_control(), icon: Radio, on: true },
   ];
 
   const limits = [
-    { label: 'Max Intensity', value: '40%', pct: 40 },
-    { label: 'Max Duration', value: '2.5s', pct: 25 },
+    { label: m.features_mock_max_intensity(), value: '40%', pct: 40 },
+    { label: m.features_mock_max_duration(), value: '2.5s', pct: 25 },
   ];
 
   const logs = [
-    { who: 'Alex', type: 'Vibrate', value: '35% · 1.0s' },
-    { who: 'Public link', type: 'Shock', value: '20% · 0.5s' },
-    { who: 'You', type: 'Sound', value: '1.5s' },
+    { who: 'Alex', type: m.features_mock_vibrate(), value: '35% · 1.0s' },
+    { who: m.features_mock_public_link(), type: m.features_mock_shock(), value: '20% · 0.5s' },
+    { who: m.features_mock_you(), type: m.features_mock_sound(), value: '1.5s' },
   ];
 </script>
 
 {#snippet toggle(on: boolean)}
   <span
     class="flex h-4 w-7 shrink-0 items-center rounded-full p-0.5 transition-colors {on
-      ? 'justify-end bg-foreground/85'
-      : 'justify-start bg-foreground/20'}"
+      ? 'bg-foreground/85 justify-end'
+      : 'bg-foreground/20 justify-start'}"
   >
     <span class="size-3 rounded-full {on ? 'bg-background' : 'bg-foreground'}"></span>
   </span>
@@ -58,14 +59,13 @@
 <section id="features">
   <Container>
     <div class="max-w-2xl">
-      <p class="flex items-center gap-2 text-sm font-medium text-primary">
+      <p class="text-primary flex items-center gap-2 text-sm font-medium">
         <ShieldCheck class="size-4" aria-hidden="true" />
-        Safety &amp; control
+        {m.features_eyebrow()}
       </p>
-      <h2 class="mt-4 text-3xl font-bold text-foreground md:text-4xl">You set the limits.</h2>
-      <p class="mt-4 text-lg text-balance text-muted-foreground">
-        Every shocker, share and app gets exactly the access you allow, and you can stop everything
-        instantly.
+      <h2 class="text-foreground mt-4 text-3xl font-bold md:text-4xl">{m.features_title()}</h2>
+      <p class="text-muted-foreground mt-4 text-lg text-balance">
+        {m.features_description()}
       </p>
     </div>
 
@@ -74,34 +74,33 @@
       <div class="{tile} lg:col-span-2">
         <div class="flex items-center gap-3">
           <div class={iconBox}><SlidersHorizontal class="size-[18px]" aria-hidden="true" /></div>
-          <h3 class="font-semibold text-foreground">Hard limits that stack</h3>
+          <h3 class="text-foreground font-semibold">{m.features_limits_title()}</h3>
         </div>
-        <p class="-mt-1 text-sm text-muted-foreground">
-          Cap intensity and duration per shocker, per share and per API token. Limits apply on top
-          of each other, so nobody can go past what you allowed, including you.
+        <p class="text-muted-foreground -mt-1 text-sm">
+          {m.features_limits_description()}
         </p>
         <div class="{mock} mt-auto grid gap-x-8 gap-y-4 sm:grid-cols-2" aria-hidden="true">
           {#each limits as limit (limit.label)}
             <div>
               <div class="flex items-center justify-between">
-                <span class="text-sm font-medium text-foreground">{limit.label}</span>
-                <span class="flex items-center gap-2 text-muted-foreground">
-                  Limit
+                <span class="text-foreground text-sm font-medium">{limit.label}</span>
+                <span class="text-muted-foreground flex items-center gap-2">
+                  {m.features_mock_limit()}
                   {@render toggle(true)}
                 </span>
               </div>
               <div class="mt-3 flex items-center gap-3">
-                <div class="relative h-1 flex-1 rounded-full bg-foreground/15">
+                <div class="bg-foreground/15 relative h-1 flex-1 rounded-full">
                   <div
-                    class="h-full rounded-full bg-foreground/70"
+                    class="bg-foreground/70 h-full rounded-full"
                     style="width: {limit.pct}%"
                   ></div>
                   <span
-                    class="absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground shadow"
+                    class="bg-foreground absolute top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full shadow"
                     style="left: {limit.pct}%"
                   ></span>
                 </div>
-                <span class="w-10 text-right font-mono text-foreground">{limit.value}</span>
+                <span class="text-foreground w-10 text-right font-mono">{limit.value}</span>
               </div>
             </div>
           {/each}
@@ -112,43 +111,42 @@
       <div class={tile}>
         <div class="flex items-center gap-3">
           <div class={iconBox}><OctagonX class="size-[18px]" aria-hidden="true" /></div>
-          <h3 class="font-semibold text-foreground">Emergency stop</h3>
+          <h3 class="text-foreground font-semibold">{m.features_estop_title()}</h3>
         </div>
-        <p class="-mt-1 text-sm text-muted-foreground">
-          Pause a single shocker or a whole share in one click, or halt a hub instantly, even with a
-          physical button.
+        <p class="text-muted-foreground -mt-1 text-sm">
+          {m.features_estop_description()}
         </p>
         <div
-          class="mt-auto overflow-hidden rounded-xl border border-foreground/10 bg-background/60 text-xs"
+          class="border-foreground/10 bg-background/60 mt-auto overflow-hidden rounded-xl border text-xs"
           aria-hidden="true"
         >
           <div class="flex items-center justify-between px-3 py-2">
-            <span class="font-semibold text-foreground">Left Leg</span>
-            <span class="flex items-center gap-2.5 text-muted-foreground">
+            <span class="text-foreground font-semibold">{m.features_mock_shocker_name()}</span>
+            <span class="text-muted-foreground flex items-center gap-2.5">
               <span
-                class="rounded border border-foreground/10 px-1 text-[9px] font-semibold tracking-wider text-muted-foreground/60"
+                class="border-foreground/10 text-muted-foreground/60 rounded border px-1 text-[9px] font-semibold tracking-wider uppercase"
               >
-                LIVE
+                {m.features_mock_live()}
               </span>
               <Play class="size-3.5" />
               <Ellipsis class="size-3.5" />
             </span>
           </div>
           <div
-            class="relative mx-2 mb-2 h-24 overflow-hidden rounded-lg border border-foreground/10"
+            class="border-foreground/10 relative mx-2 mb-2 h-24 overflow-hidden rounded-lg border"
           >
             <div class="absolute inset-0 flex items-center justify-around blur-[6px]">
-              <span class="size-14 rounded-full border-4 border-foreground/10"></span>
-              <span class="size-14 rounded-full border-4 border-foreground/10"></span>
+              <span class="border-foreground/10 size-14 rounded-full border-4"></span>
+              <span class="border-foreground/10 size-14 rounded-full border-4"></span>
             </div>
             <div
               class="absolute top-6 left-4 h-10 w-3 rotate-12 rounded-full bg-sky-500/40 blur-sm"
             ></div>
             <div
-              class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-foreground"
+              class="text-foreground absolute inset-0 flex flex-col items-center justify-center gap-1"
             >
               <Pause class="size-6 opacity-70" strokeWidth={1.5} />
-              <span class="font-semibold">Paused</span>
+              <span class="font-semibold">{m.features_mock_paused()}</span>
             </div>
           </div>
         </div>
@@ -158,15 +156,15 @@
       <div class={tile}>
         <div class="flex items-center gap-3">
           <div class={iconBox}><ToggleRight class="size-[18px]" aria-hidden="true" /></div>
-          <h3 class="font-semibold text-foreground">Granular permissions</h3>
+          <h3 class="text-foreground font-semibold">{m.features_permissions_title()}</h3>
         </div>
-        <p class="-mt-1 text-sm text-muted-foreground">
-          Choose exactly what each person may do: shock, vibrate, sound or live control.
+        <p class="text-muted-foreground -mt-1 text-sm">
+          {m.features_permissions_description()}
         </p>
         <div class="mt-auto grid grid-cols-2 gap-2 text-xs" aria-hidden="true">
           {#each permissions as perm (perm.label)}
             <div
-              class="flex items-center justify-between gap-2 rounded-lg border border-foreground/10 bg-background/60 px-3 py-2.5 {perm.on
+              class="border-foreground/10 bg-background/60 flex items-center justify-between gap-2 rounded-lg border px-3 py-2.5 {perm.on
                 ? 'text-foreground'
                 : 'text-muted-foreground'}"
             >
@@ -184,19 +182,19 @@
       <div class={tile}>
         <div class="flex items-center gap-3">
           <div class={iconBox}><Link2 class="size-[18px]" aria-hidden="true" /></div>
-          <h3 class="font-semibold text-foreground">Share links on your terms</h3>
+          <h3 class="text-foreground font-semibold">{m.features_shares_title()}</h3>
         </div>
-        <p class="-mt-1 text-sm text-muted-foreground">
-          Public links with their own limits, an optional password and an expiry date.
+        <p class="text-muted-foreground -mt-1 text-sm">
+          {m.features_shares_description()}
         </p>
         <div class="{mock} mt-auto space-y-2" aria-hidden="true">
-          <div class="flex items-center gap-2 truncate font-mono text-foreground">
-            <Lock class="size-3 shrink-0 text-primary" />
+          <div class="text-foreground flex items-center gap-2 truncate font-mono">
+            <Lock class="text-primary size-3 shrink-0" />
             openshock.app/u/you/session
           </div>
-          <div class="flex justify-between text-muted-foreground">
-            <span>Password protected</span>
-            <span>Expires in 2h</span>
+          <div class="text-muted-foreground flex justify-between">
+            <span>{m.features_mock_password_protected()}</span>
+            <span>{m.features_mock_expires()}</span>
           </div>
         </div>
       </div>
@@ -205,17 +203,17 @@
       <div class={tile}>
         <div class="flex items-center gap-3">
           <div class={iconBox}><History class="size-[18px]" aria-hidden="true" /></div>
-          <h3 class="font-semibold text-foreground">Full activity log</h3>
+          <h3 class="text-foreground font-semibold">{m.features_log_title()}</h3>
         </div>
-        <p class="-mt-1 text-sm text-muted-foreground">
-          See every command in real time: who sent it, what type, how strong and how long.
+        <p class="text-muted-foreground -mt-1 text-sm">
+          {m.features_log_description()}
         </p>
-        <div class="{mock} mt-auto divide-y divide-foreground/5 py-1" aria-hidden="true">
-          {#each logs as log (log.who)}
+        <div class="{mock} divide-foreground/5 mt-auto divide-y py-1" aria-hidden="true">
+          {#each logs as log, i (i)}
             <div class="grid grid-cols-[minmax(0,1fr)_4rem_5.5rem] items-center gap-3 py-1.5">
-              <span class="truncate text-foreground">{log.who}</span>
+              <span class="text-foreground truncate">{log.who}</span>
               <span class="text-muted-foreground">{log.type}</span>
-              <span class="text-right font-mono text-muted-foreground tabular-nums">
+              <span class="text-muted-foreground text-right font-mono tabular-nums">
                 {log.value}
               </span>
             </div>
@@ -227,27 +225,27 @@
       <div class="{tile} lg:col-span-2">
         <div class="flex items-center gap-3">
           <div class={iconBox}><KeyRound class="size-[18px]" aria-hidden="true" /></div>
-          <h3 class="font-semibold text-foreground">Scoped API tokens</h3>
+          <h3 class="text-foreground font-semibold">{m.features_tokens_title()}</h3>
         </div>
-        <p class="-mt-1 text-sm text-muted-foreground">
-          Give apps and integrations only the permissions they need, with their own intensity and
-          duration range. Review every access request, and pause or revoke a token anytime.
+        <p class="text-muted-foreground -mt-1 text-sm">
+          {m.features_tokens_description()}
         </p>
         <div class="{mock} mt-auto flex flex-wrap items-center gap-x-6 gap-y-3" aria-hidden="true">
           <span class="flex flex-wrap gap-1.5 font-mono">
-            <span class="rounded bg-primary/10 px-1.5 py-0.5 text-primary">shockers.use</span>
-            <span class="rounded bg-foreground/5 px-1.5 py-0.5 text-muted-foreground line-through">
+            <span class="bg-primary/10 text-primary rounded px-1.5 py-0.5">shockers.use</span>
+            <span class="bg-foreground/5 text-muted-foreground rounded px-1.5 py-0.5 line-through">
               shockers.edit
             </span>
-            <span class="rounded bg-foreground/5 px-1.5 py-0.5 text-muted-foreground line-through">
+            <span class="bg-foreground/5 text-muted-foreground rounded px-1.5 py-0.5 line-through">
               devices.edit
             </span>
           </span>
-          <span class="flex items-center gap-2 text-muted-foreground">
-            Intensity <span class="font-medium text-foreground">10–50%</span>
+          <span class="text-muted-foreground flex items-center gap-2">
+            {m.features_mock_intensity()} <span class="text-foreground font-medium">10–50%</span>
           </span>
-          <span class="flex items-center gap-1.5 text-muted-foreground">
-            <Ban class="size-3" /> Revoke anytime
+          <span class="text-muted-foreground flex items-center gap-1.5">
+            <Ban class="size-3" />
+            {m.features_mock_revoke_anytime()}
           </span>
         </div>
       </div>
@@ -256,17 +254,17 @@
       <a
         href="https://github.com/OpenShock"
         target="_blank"
-        rel="noopener"
-        class="{tile} justify-between bg-linear-to-br from-primary/15 via-card to-card hover:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none"
+        rel="external noopener"
+        class="{tile} from-primary/15 via-card to-card hover:border-primary/50 focus-visible:ring-primary/40 justify-between bg-linear-to-br focus-visible:ring-2 focus-visible:outline-none"
       >
         <div>
-          <h3 class="text-lg font-semibold text-foreground">Open source, top to bottom</h3>
-          <p class="mt-2 text-sm text-muted-foreground">
-            Firmware, server and apps are public. Audit the code, self-host it, or contribute.
+          <h3 class="text-foreground text-lg font-semibold">{m.features_open_source_title()}</h3>
+          <p class="text-muted-foreground mt-2 text-sm">
+            {m.features_open_source_description()}
           </p>
         </div>
-        <span class="flex items-center gap-1.5 text-sm font-medium text-primary">
-          View on GitHub
+        <span class="text-primary flex items-center gap-1.5 text-sm font-medium">
+          {m.desktop_view_on_github()}
           <ArrowUpRight
             class="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             aria-hidden="true"

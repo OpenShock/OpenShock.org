@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { SITE_DESCRIPTION, SITE_IMAGE, SITE_NAME, absoluteUrl } from '#lib/site.ts';
+  import { SITE_DESCRIPTION, SITE_IMAGE, SITE_NAME, absoluteUrl } from '#lib/site.js';
   import { page } from '$app/state';
 
   interface Props {

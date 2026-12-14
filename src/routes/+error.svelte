@@ -1,17 +1,18 @@
 <script lang="ts">
+  import { House } from '@lucide/svelte';
+  import { page } from '$app/state';
   import Container from '#lib/components/Container.svelte';
   import ElectricBackground from '#lib/components/ElectricBackground.svelte';
   import DiscordIcon from '#lib/components/icons/DiscordIcon.svelte';
-  import { Button } from '#lib/components/ui/button/index.ts';
-  import { House } from '@lucide/svelte';
-  import { resolve } from '$app/paths';
-  import { page } from '$app/state';
+  import { localizedHref } from '#lib/i18n/links.js';
+  import { m } from '#lib/paraglide/messages.js';
+  import { Button } from '@openshock/svelte-core/components/ui/button';
 
   const notFound = $derived(page.status === 404);
 </script>
 
 <svelte:head>
-  <title>{notFound ? 'Page not found' : 'Something went wrong'} | OpenShock</title>
+  <title>{notFound ? m.error_title_not_found() : m.error_title_generic()} | OpenShock</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -20,22 +21,20 @@
   <Container>
     <div class="mx-auto max-w-xl text-center">
       <p
-        class="bg-linear-to-br from-primary to-purple-400 bg-clip-text text-8xl font-black tracking-tight text-transparent md:text-9xl"
+        class="from-primary bg-linear-to-br to-purple-400 bg-clip-text text-8xl font-black tracking-tight text-transparent md:text-9xl"
       >
         {page.status}
       </p>
       <h1 class="mt-6 text-2xl font-bold text-gray-900 md:text-4xl dark:text-white">
-        {notFound ? 'No signal on this channel' : 'Something short-circuited'}
+        {notFound ? m.error_heading_not_found() : m.error_heading_generic()}
       </h1>
       <p class="mt-4 text-gray-600 dark:text-gray-300">
-        {notFound
-          ? "The page you're looking for doesn't exist or has moved."
-          : 'An unexpected error happened. Please try again in a moment.'}
+        {notFound ? m.error_text_not_found() : m.error_text_generic()}
       </p>
       <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-        <Button href={resolve('/')} size="lg" class="h-11 px-5">
+        <Button href={localizedHref('/')} size="lg" class="h-11 px-5">
           <House class="size-4" />
-          Back to home
+          {m.error_back_home()}
         </Button>
         <Button
           href="https://discord.gg/OpenShock"
@@ -46,7 +45,7 @@
           class="h-11 px-5"
         >
           <DiscordIcon class="size-4" />
-          Ask on Discord
+          {m.error_ask_discord()}
         </Button>
       </div>
     </div>

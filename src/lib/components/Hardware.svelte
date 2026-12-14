@@ -1,18 +1,19 @@
 <script lang="ts">
+  import { m } from '#lib/paraglide/messages.js';
   import { ArrowUpRight, Cpu, ShoppingBag, Wrench } from '@lucide/svelte';
   import Container from './Container.svelte';
   import HubViewer from './hub/HubViewer.svelte';
 
   const links = [
     {
-      title: 'Do-It-Yourself guides',
-      description: 'Flash our firmware onto an ESP32 and wire up a 433 MHz transmitter.',
+      title: m.hardware_diy_title(),
+      description: m.hardware_diy_description(),
       href: 'https://wiki.openshock.org/guides/diy/',
       icon: Wrench,
     },
     {
-      title: 'Prebuilt hubs',
-      description: 'Get a ready-to-use hub from one of our community vendors.',
+      title: m.hardware_prebuilt_title(),
+      description: m.hardware_prebuilt_description(),
       href: 'https://wiki.openshock.org/vendors/hardware/',
       icon: ShoppingBag,
     },
@@ -27,14 +28,13 @@
       </div>
 
       <div>
-        <p class="flex items-center gap-2 text-sm font-medium text-primary">
+        <p class="text-primary flex items-center gap-2 text-sm font-medium">
           <Cpu class="size-4" aria-hidden="true" />
-          Hardware
+          {m.nav_hardware()}
         </p>
-        <h2 class="mt-4 text-3xl font-bold text-foreground md:text-4xl">The OpenShock Hub</h2>
-        <p class="mt-4 text-lg text-balance text-muted-foreground">
-          A low-cost ESP32 paired with a 433 MHz transmitter is all it takes to control your
-          shockers. Build your own with our open firmware, or grab a prebuilt one.
+        <h2 class="text-foreground mt-4 text-3xl font-bold md:text-4xl">{m.hardware_title()}</h2>
+        <p class="text-muted-foreground mt-4 text-lg text-balance">
+          {m.hardware_description()}
         </p>
 
         <div class="mt-8 grid gap-3">
@@ -42,20 +42,20 @@
             <a
               href={link.href}
               target="_blank"
-              rel="noopener"
-              class="group flex items-center gap-4 rounded-xl border border-foreground/10 bg-card p-4 transition duration-300 hover:border-primary/35 hover:shadow-[0_8px_30px_-10px] hover:shadow-primary/40 focus-visible:border-primary/50 focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:outline-none"
+              rel="external noopener"
+              class="group border-foreground/10 bg-card hover:border-primary/35 hover:shadow-primary/40 focus-visible:border-primary/50 focus-visible:ring-primary/40 flex items-center gap-4 rounded-xl border p-4 transition duration-300 hover:shadow-[0_8px_30px_-10px] focus-visible:ring-2 focus-visible:outline-none"
             >
               <div
-                class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/20 ring-inset"
+                class="bg-primary/10 text-primary ring-primary/20 flex size-10 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset"
               >
                 <link.icon class="size-5" aria-hidden="true" />
               </div>
               <div class="min-w-0 flex-1">
-                <h3 class="font-semibold text-foreground">{link.title}</h3>
-                <p class="mt-0.5 text-sm text-muted-foreground">{link.description}</p>
+                <h3 class="text-foreground font-semibold">{link.title}</h3>
+                <p class="text-muted-foreground mt-0.5 text-sm">{link.description}</p>
               </div>
               <ArrowUpRight
-                class="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                class="text-muted-foreground group-hover:text-foreground size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
             </a>

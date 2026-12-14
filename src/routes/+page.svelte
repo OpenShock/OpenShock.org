@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import Features from '#lib/components/Features.svelte';
   import FeaturesHero from '#lib/components/FeaturesHero.svelte';
   import Hardware from '#lib/components/Hardware.svelte';
@@ -7,9 +7,10 @@
   import PageMeta from '#lib/components/PageMeta.svelte';
   import Partners from '#lib/components/Partners.svelte';
   import WebUiHero from '#lib/components/WebUiHero.svelte';
+  import { m } from '#lib/paraglide/messages.js';
 </script>
 
-<PageMeta />
+<PageMeta title={m.meta_title()} description={m.meta_description()} />
 
 <main class="mb-40 space-y-32 md:space-y-44">
   <HeroSection />

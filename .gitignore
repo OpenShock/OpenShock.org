@@ -16,6 +16,7 @@ Thumbs.db
 
 # IDE
 .idea
+.claude
 
 # Env and local secrets (Cloudflare reads .dev.vars in wrangler dev)
 .env
@@ -32,6 +33,10 @@ vite.config.ts.timestamp-*
 package-lock.json
 yarn.lock
 
+# Paraglide (src/lib/paraglide ignores itself)
+project.inlang/cache
+
+.playwright-mcp
+
 # Blender auto-backups
 *.blend1
-

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { asset } from '$app/paths';
   import Container from '#lib/components/Container.svelte';
   import ElectricBackground from '#lib/components/ElectricBackground.svelte';
   import GameCard from '#lib/components/GameCard.svelte';
@@ -6,11 +7,10 @@
   import ArrowRightIcon from '#lib/components/icons/ArrowRightIcon.svelte';
   import DiscordIcon from '#lib/components/icons/DiscordIcon.svelte';
   import GithubIcon from '#lib/components/icons/GithubIcon.svelte';
-  import { Button } from '#lib/components/ui/button/index.js';
-  import { Input } from '#lib/components/ui/input/index.js';
-  import { games } from '#lib/data/integrations.ts';
-  import { getMatchedGame, searchIntegrations } from '#lib/data/search.ts';
-  import { asset } from '$app/paths';
+  import { Button } from '@openshock/svelte-core/components/ui/button';
+  import { Input } from '@openshock/svelte-core/components/ui/input';
+  import { games } from '#lib/data/integrations.js';
+  import { getMatchedGame, searchIntegrations } from '#lib/data/search.js';
   import { onDestroy } from 'svelte';
 
   let selectedGame = $state<string | null>(null);
@@ -87,7 +87,6 @@
       <div class="mx-auto max-w-3xl text-center">
         <div class="mb-4 flex items-center justify-center gap-2">
           <img class="h-8" src={asset('branding/Icon/Icon.svg')} alt="OpenShock logo" />
-
           <h1 class="text-foreground text-2xl font-bold md:text-4xl">Highlighted Integrations</h1>
         </div>
         <p class="text-muted-foreground text-lg">
@@ -155,7 +154,7 @@
                   game={integration.gameName}
                   description={integration.description}
                   author={integration.author}
-                  image={integration.thumbnail ? asset(integration.thumbnail) : undefined}
+                  image={integration.thumbnail && asset(integration.thumbnail)}
                   githubUrl={integration.links[0]?.url}
                   tags={integration.tags}
                 />
@@ -202,7 +201,7 @@
                 game={integration.gameName}
                 description={integration.description}
                 author={integration.author}
-                image={integration.thumbnail ? asset(integration.thumbnail) : undefined}
+                image={integration.thumbnail && asset(integration.thumbnail)}
                 githubUrl={integration.links[0]?.url ?? '#'}
                 tags={integration.tags}
               />

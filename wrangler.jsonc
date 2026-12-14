@@ -1,0 +1,18 @@
+// Cloudflare Workers deployment (Workers Builds runs `pnpm run build`, then `wrangler deploy`).
+// The build only uses adapter-cloudflare when WORKERS_CI is set (see vite.config.ts); local
+// builds use adapter-node.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "openshock-org",
+  "main": ".svelte-kit/cloudflare/_worker.js",
+  "compatibility_date": "2026-12-01",
+  // Paraglide's server middleware scopes the locale per request with AsyncLocalStorage.
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".svelte-kit/cloudflare",
+  },
+  "observability": {
+    "enabled": true,
+  },
+}
