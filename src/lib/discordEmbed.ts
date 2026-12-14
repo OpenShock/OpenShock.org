@@ -138,7 +138,7 @@ export function homeEmbed(options: LocaleOption = {}): DiscordEmbed {
   return buildEmbed({
     title: m.meta_title({}, options),
     description: m.meta_description({}, options),
-    image: '/images/frontend/dark/shockers-page.webp',
+    image: '/images/landing.webp',
     imageAlt: 'OpenShock web app',
     buttons: [
       linkButton('OpenShock.app', 'https://openshock.app'),
@@ -153,7 +153,7 @@ export function desktopEmbed(options: LocaleOption = {}): DiscordEmbed {
   return buildEmbed({
     title: 'OpenShock Desktop',
     description: m.desktop_meta_description({}, options),
-    image: '/images/landing.webp',
+    image: '/images/desktop/screenshot.webp',
     imageAlt: m.desktop_screenshot_alt({}, options),
     buttons: [
       linkButton(
