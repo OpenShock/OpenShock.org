@@ -17,6 +17,7 @@
   import { Button } from '@openshock/svelte-core/components/ui/button';
   import { type RepoModule, fetchDesktopModules } from '#lib/data/desktopRepo.js';
   import { onMount } from 'svelte';
+  import { desktopEmbed } from '#lib/discordEmbed.js';
   import { m } from '#lib/paraglide/messages.js';
 
   let modules = $state<RepoModule[]>([]);
@@ -78,7 +79,11 @@
 <!-- Module cards link to external repository URLs, so resolve() does not apply. -->
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
-<PageMeta title={m.desktop_meta_title()} description={m.desktop_meta_description()} />
+<PageMeta
+  title={m.desktop_meta_title()}
+  description={m.desktop_meta_description()}
+  discordEmbed={desktopEmbed()}
+/>
 
 <main class="mb-40">
   <!-- Hero -->

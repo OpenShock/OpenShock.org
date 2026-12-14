@@ -7,10 +7,11 @@
   import PageMeta from '#lib/components/PageMeta.svelte';
   import Partners from '#lib/components/Partners.svelte';
   import WebUiHero from '#lib/components/WebUiHero.svelte';
+  import { homeEmbed } from '#lib/discordEmbed.js';
   import { m } from '#lib/paraglide/messages.js';
 </script>
 
-<PageMeta title={m.meta_title()} description={m.meta_description()} />
+<PageMeta title={m.meta_title()} description={m.meta_description()} discordEmbed={homeEmbed()} />
 
 <main class="mb-40 space-y-32 md:space-y-44">
   <HeroSection />
