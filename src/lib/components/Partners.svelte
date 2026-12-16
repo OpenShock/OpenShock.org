@@ -135,6 +135,7 @@
                 <!-- Logo-first layout -->
                 <div
                   class="flex h-52 w-full items-center justify-center bg-gray-100 dark:bg-gray-800/50"
+                  class:cloudflare-bg={currentPartner.id === 'cloudflare'}
                 >
                   {#if currentPartner.id === 'cloudflare'}
                     <CloudflareLogo class="h-10 w-auto text-gray-800 dark:text-white" />
@@ -207,6 +208,20 @@
     to {
       width: 100%;
     }
+  }
+
+  .cloudflare-bg {
+    background-color: #0f0f11;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgb(246 130 31 / 0.28), transparent 55%),
+      radial-gradient(circle at 15% 0%, rgb(251 173 65 / 0.18), transparent 45%),
+      radial-gradient(circle at 85% 100%, rgb(246 130 31 / 0.18), transparent 45%),
+      radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      16px 16px;
   }
 
   .progress-bar {
