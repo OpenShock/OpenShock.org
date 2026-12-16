@@ -33,6 +33,14 @@
       link: 'https://linktree.club69.club/',
       banner: asset('partner/club69_banner.png'),
     },
+    {
+      id: 'tiplink',
+      name: 'TipLink',
+      tag: m.partners_tiplink_tag(),
+      description: m.partners_tiplink_description(),
+      link: 'https://tiplink.dev/p/openshock',
+      banner: asset('partner/tiplink_banner.png'),
+    },
   ];
 
   let currentIndex = $state(0);

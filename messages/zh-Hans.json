@@ -91,6 +91,8 @@
   "partners_cloudflare_description": "通过 Project Alexandria（Cloudflare 面向开源项目的计划）支持 OpenShock。",
   "partners_club69_tag": "社区合作伙伴",
   "partners_club69_description": "在 Twitch、Fansly 等平台直播周六派对，同时向他们的社区推广 OpenShock。",
+  "partners_tiplink_tag": "集成合作伙伴",
+  "partners_tiplink_description": "集提醒、叠加层、聊天和硬件触发于一体的无代码直播应用，支持 OpenShock。欢迎查看他们为 TipLink Pro 提供的合作伙伴优惠。",
   "desktop_meta_title": "OpenShock Desktop — 一个应用，搞定所有集成",
   "desktop_meta_description": "OpenShock Desktop 是一款适用于 Windows 的模块化一体应用。在同一处直接安装 ShockOSC 等模块，让一切保持同步。",
   "desktop_hero_description": "一款适用于 Windows 的模块化一体应用。在同一处直接安装 ShockOSC 等集成——一切保持同步，管理轻松。",
