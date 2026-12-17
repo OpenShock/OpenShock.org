@@ -1,9 +1,8 @@
 /**
  * Cloudflare's custom error pages (dashboard: Error Pages), one per page type there, for each
- * OpenShock zone. They are prerendered to /cf-errors/<type> for openshock.org and to
- * /cf-errors/<site>/<type> for the other zones, which differ only in where "Back to home" goes.
- * Cloudflare fetches a page's URL once, inlines its CSS and serves its saved copy, so re-fetch the
- * pages in the dashboard after changing anything they use.
+ * OpenShock zone. They are prerendered to /cf-errors/<site>/<type>; the sites differ only in where
+ * "Back to home" goes. Cloudflare fetches a page's URL once, inlines its CSS and serves its saved
+ * copy, so re-fetch the pages in the dashboard after changing anything they use.
  *
  * Cloudflare replaces the `::TOKEN::` placeholders when it serves a page. A page type that has a
  * required token (the challenge widget or Cloudflare's error details) is rejected without it.
@@ -16,8 +15,10 @@
  *
  * English only: Cloudflare serves one page per type, whatever the visitor's language.
  */
-/** Zones other than openshock.org that use these pages, by URL segment, with their home page. */
+
+/** The zones that use these pages, by URL segment, with their home page. */
 export const CF_ERROR_SITES = {
+  org: 'https://openshock.org/',
   app: 'https://openshock.app/',
   dev: 'https://openshock.dev/',
 } as const;
@@ -26,9 +27,6 @@ export type CfErrorSite = keyof typeof CF_ERROR_SITES;
 
 export const isCfErrorSite = (site: string): site is CfErrorSite =>
   Object.hasOwn(CF_ERROR_SITES, site);
-
-export const cfErrorHome = (site?: CfErrorSite) =>
-  site ? CF_ERROR_SITES[site] : 'https://openshock.org/';
 
 export interface CfErrorPage {
   title: string;

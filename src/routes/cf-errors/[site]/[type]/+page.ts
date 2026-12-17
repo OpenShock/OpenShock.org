@@ -7,7 +7,8 @@ import {
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, PageLoad } from './$types';
 
-// The same pages for the other OpenShock zones; see ../../[type]/+page.ts.
+// Cloudflare inlines these pages and injects its own scripts (challenge widgets), so they ship
+// without the app's JavaScript. hooks.server.ts also drops their CSP for the same reason.
 export const csr = false;
 
 export const entries: EntryGenerator = () =>

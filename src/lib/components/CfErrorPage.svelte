@@ -4,7 +4,7 @@
   import { Button } from '@openshock/svelte-core/components/ui/button';
   import {
     CF_ERROR_PAGES,
-    cfErrorHome,
+    CF_ERROR_SITES,
     type CfErrorPage,
     type CfErrorPageType,
     type CfErrorSite,
@@ -12,8 +12,8 @@
 
   interface Props {
     type: CfErrorPageType;
-    /** The zone the page is for; omitted for openshock.org. */
-    site?: CfErrorSite;
+    /** The zone the page is for. */
+    site: CfErrorSite;
   }
 
   let { type, site }: Props = $props();
@@ -72,7 +72,7 @@
             Service status
           </Button>
         {:else}
-          <Button href={cfErrorHome(site)} size="lg" class="h-11 px-5">
+          <Button href={CF_ERROR_SITES[site]} size="lg" class="h-11 px-5">
             <House class="size-4" />
             Back to home
           </Button>
