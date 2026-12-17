@@ -1,6 +1,6 @@
+import { CF_ERROR_PAGES, isCfErrorPageType } from '#lib/cf-errors.js';
 import { error } from '@sveltejs/kit';
 import type { EntryGenerator, PageLoad } from './$types';
-import { CF_ERROR_PAGES, isCfErrorPageType } from './pages';
 
 // Cloudflare inlines these pages and injects its own scripts (challenge widgets), so they ship
 // without the app's JavaScript. hooks.server.ts also drops their CSP for the same reason.
