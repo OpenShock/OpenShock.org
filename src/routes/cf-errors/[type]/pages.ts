@@ -7,6 +7,11 @@
  * required token (the challenge widget or Cloudflare's error details) is rejected without it.
  * https://developers.cloudflare.com/rules/custom-errors/reference/error-tokens/
  *
+ * Challenge pages use `::CF_WIDGET_BOX::`, which Cloudflare replaces for every challenge type.
+ * The older `::CAPTCHA_BOX::` / `::IM_UNDER_ATTACK_BOX::` were left unreplaced on managed
+ * challenges. It must appear exactly once, and the page must not block /cdn-cgi/challenge-platform/.
+ * https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/additional-configuration/
+ *
  * English only: Cloudflare serves one page per type, whatever the visitor's language.
  */
 export interface CfErrorPage {
@@ -23,7 +28,7 @@ export interface CfErrorPage {
 const challenge = {
   title: 'Quick check',
   text: 'Before you continue, please confirm you are human. This only takes a moment.',
-  token: '::CAPTCHA_BOX::',
+  token: '::CF_WIDGET_BOX::',
 } satisfies CfErrorPage;
 
 const reportHint =
@@ -63,7 +68,7 @@ export const CF_ERROR_PAGES = {
   'non-interactive-challenge': {
     title: 'Checking your browser',
     text: "This only takes a few seconds. You'll be sent on to the page automatically.",
-    token: '::IM_UNDER_ATTACK_BOX::',
+    token: '::CF_WIDGET_BOX::',
   },
   'rate-limit': {
     title: 'Too many requests',
