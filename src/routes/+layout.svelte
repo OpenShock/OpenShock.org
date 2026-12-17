@@ -17,20 +17,30 @@
   // every locale's copy of each page (see `prerender.origin` in vite.config.ts).
   const alternate = (locale: Locale) =>
     new URL(localizeHref(page.url.pathname, { locale }), page.url.origin).href;
+
+  // Cloudflare's error page templates (routes/cf-errors) stand alone: no site chrome, and no
+  // alternates, so no locale copies of them are prerendered either.
+  const bare = $derived(page.route.id?.startsWith('/cf-errors/') ?? false);
 </script>
 
 <svelte:head>
-  {#each locales as locale (locale)}
-    <link rel="alternate" hreflang={locale} href={alternate(locale)} />
-  {/each}
-  <link rel="alternate" hreflang="x-default" href={alternate(baseLocale)} />
+  {#if !bare}
+    {#each locales as locale (locale)}
+      <link rel="alternate" hreflang={locale} href={alternate(locale)} />
+    {/each}
+    <link rel="alternate" hreflang="x-default" href={alternate(baseLocale)} />
+  {/if}
 </svelte:head>
 
-<!-- Its inline head script is replaced by static/theme-init.js, which the CSP allows. -->
-<ModeWatcher defaultMode="dark" track={false} disableHeadScriptInjection />
-<AppHeader />
-{@render children?.()}
-<AppFooter />
+{#if bare}
+  {@render children?.()}
+{:else}
+  <!-- Its inline head script is replaced by static/theme-init.js, which the CSP allows. -->
+  <ModeWatcher defaultMode="dark" track={false} disableHeadScriptInjection />
+  <AppHeader />
+  {@render children?.()}
+  <AppFooter />
+{/if}
 
 <style>
   :global(html) {
