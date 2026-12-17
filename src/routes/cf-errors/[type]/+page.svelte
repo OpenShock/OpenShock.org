@@ -17,20 +17,20 @@
 
 <main class="flex min-h-screen items-center justify-center px-6 py-16">
   <div class="w-full max-w-xl text-center">
+    <img
+      src="/branding/Logo/Logo.svg"
+      alt="OpenShock"
+      width="200"
+      height="24"
+      class="mx-auto h-auto w-50"
+    />
+
     {#if cfPage.code}
       <p
-        class="from-primary bg-linear-to-br to-purple-400 bg-clip-text text-8xl font-black tracking-tight text-transparent md:text-9xl"
+        class="from-primary mt-10 bg-linear-to-br to-purple-400 bg-clip-text text-8xl font-black tracking-tight text-transparent md:text-9xl"
       >
         {cfPage.code}
       </p>
-    {:else}
-      <img
-        src="/branding/Logo/Logo.svg"
-        alt="OpenShock"
-        width="200"
-        height="24"
-        class="mx-auto h-auto w-50"
-      />
     {/if}
 
     <h1 class="mt-8 text-2xl font-bold text-gray-900 md:text-4xl dark:text-white">
