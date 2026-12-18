@@ -11,6 +11,12 @@
   "assets": {
     "binding": "ASSETS",
     "directory": ".svelte-kit/cloudflare",
+    // Every page is prerendered, so a path that matches no file is a 404: serve the prerendered
+    // 404.html (the nearest one, so /de/... gets de/404.html) instead of starting the Worker.
+    "not_found_handling": "404-page",
+    // Only these paths ever reach the Worker; everything else is served from the files alone.
+    // Add the paths of any future server routes here. Nothing uses /api/* yet.
+    "run_worker_first": ["/api/*"],
   },
   "observability": {
     "enabled": true,

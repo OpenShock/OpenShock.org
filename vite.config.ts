@@ -117,6 +117,10 @@ const sveltekitConfig: KitConfigParam = {
     } as CspDirectives,
   },
   paths: {
+    // Link assets as `/_app/...` instead of relative to the page (`../_app/...`). Cloudflare serves
+    // 404.html at whatever URL was requested, so on e.g. /de/a/b relative links would resolve to
+    // /de/a/_app/... and the 404 page would load without its CSS and JS.
+    relative: false,
     // `url.origin` while prerendering. Absolute links to it (the hreflang alternates in
     // +layout.svelte) are crawled too, which is how every locale's copy of each page is built.
     origin: 'https://openshock.org',
