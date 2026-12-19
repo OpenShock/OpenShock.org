@@ -31,11 +31,19 @@
           ></span><span
             class="absolute inset-[-1000%] animate-[spin_16s_linear_infinite_8s] bg-[conic-gradient(from_225deg_at_50%_50%,#00000000_0%,#00000000_92%,var(--color-zinc-500)_97%,#00000000_100%)]"
           ></span>
+          <!-- width/height let the browser reserve the space before the image loads; without them
+               everything below jumps down when it arrives (desktop CLS). -->
           <img
-            class="rounded-[inherit]"
+            class="h-auto w-full rounded-[inherit]"
             alt={m.webui_screenshot_alt()}
             style="z-index: 1;"
-            src={asset('images/frontend/dark/shockers-page.webp')}
+            width="2400"
+            height="1350"
+            src={asset('images/frontend/dark/shockers-page-1600.webp')}
+            srcset="{asset('images/frontend/dark/shockers-page-960.webp')} 960w, {asset(
+              'images/frontend/dark/shockers-page-1600.webp'
+            )} 1600w, {asset('images/frontend/dark/shockers-page-2400.webp')} 2400w"
+            sizes="(min-width: 1200px) 1152px, calc(100vw - 48px)"
           />
         </div>
       </div>
