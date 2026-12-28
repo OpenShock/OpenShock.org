@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { localizedHref } from '#lib/i18n/links.js';
   import { splitAround } from '#lib/i18n/rich.js';
   import { m } from '#lib/paraglide/messages.js';
   import { Button } from '@openshock/svelte-core/components/ui/button';
@@ -75,9 +76,7 @@
 
         <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
           <Button
-            href="https://wiki.openshock.org/vendors/hardware/"
-            target="_blank"
-            rel="external noopener"
+            href={localizedHref('/buy')}
             size="lg"
             class="group shadow-primary/60 hover:shadow-primary/80 h-11 gap-2 px-6 text-base shadow-[0_8px_24px_-8px] sm:min-w-44"
           >
