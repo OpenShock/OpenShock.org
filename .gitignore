@@ -40,3 +40,4 @@ project.inlang/cache
 
 # Blender auto-backups
 *.blend1
+/catalog/pages/

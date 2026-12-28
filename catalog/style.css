@@ -1,0 +1,116 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --pink: #ff6589;
+  --ink: #faf8fa;
+  --muted: #aaa8b6;
+  --line: #32323c;
+  --panel: #1a1a22;
+}
+body {
+  margin: 0;
+  background: #101015;
+  color: var(--ink);
+  font:
+    15px/1.5 'Segoe UI',
+    Arial,
+    sans;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+button,
+a,
+select {
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+button:hover,
+select:hover {
+  border-color: #84808d;
+}
+button:focus-visible,
+select:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #8cdcff;
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+a {
+  color: var(--pink);
+}
+
+.wrap {
+  margin: auto;
+  padding: 0 5vw 3rem;
+}
+header,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+header {
+  padding: 1.5rem 0;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.kicker {
+  color: var(--pink);
+  font-weight: bold;
+}
+h1 {
+  margin: 0.2em 0;
+}
+p,
+li {
+  color: var(--muted);
+}
+article,
+.box {
+  padding: 1.4rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.action {
+  background: var(--pink);
+  color: #101015;
+  font-weight: bold;
+}
+input {
+  accent-color: var(--pink);
+}
+dialog {
+  width: min(90vw, 46rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+textarea {
+  width: 100%;
+  background: #101015;
+}
+dialog::backdrop {
+  background: #0009;
+}

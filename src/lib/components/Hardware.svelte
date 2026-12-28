@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { localizedHref } from '#lib/i18n/links.js';
   import { m } from '#lib/paraglide/messages.js';
   import { ArrowUpRight, Cpu, ShoppingBag, Wrench } from '@lucide/svelte';
   import Container from './Container.svelte';
@@ -14,7 +15,7 @@
     {
       title: m.hardware_prebuilt_title(),
       description: m.hardware_prebuilt_description(),
-      href: 'https://wiki.openshock.org/vendors/hardware/',
+      href: localizedHref('/buy'),
       icon: ShoppingBag,
     },
   ];
@@ -41,8 +42,8 @@
           {#each links as link (link.href)}
             <a
               href={link.href}
-              target="_blank"
-              rel="external noopener"
+              target={link.href.startsWith('https:') ? '_blank' : undefined}
+              rel={link.href.startsWith('https:') ? 'external noopener' : undefined}
               class="group border-foreground/10 bg-card hover:border-primary/35 hover:shadow-primary/40 focus-visible:border-primary/50 focus-visible:ring-primary/40 flex items-center gap-4 rounded-xl border p-4 transition duration-300 hover:shadow-[0_8px_30px_-10px] focus-visible:ring-2 focus-visible:outline-none"
             >
               <div
