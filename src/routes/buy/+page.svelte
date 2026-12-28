@@ -1,304 +1,157 @@
 <script lang="ts">
-  import { onMount, tick } from 'svelte';
-  import { asset } from '$app/paths';
+  import { SvelteURL } from 'svelte/reactivity';
+  import { onMount } from 'svelte';
+  import { replaceState } from '$app/navigation';
+  import { page } from '$app/state';
   import Container from '#lib/components/Container.svelte';
-  import { offers, parseCatalog, type Snapshot } from '#lib/catalog.js';
-  const categories = {
-    all: 'All hardware',
-    kit: 'Starter kits',
-    hub: 'Hubs',
-    device: 'Shockers',
-    extra: 'Accessories',
+  import vendors from '../../../catalog/vendors.json';
+  const regions: Record<string, string> = {
+    EU: 'Europe',
+    NA: 'North America',
+    SA: 'South America',
+    OCEANIA: 'Oceania',
+    GLOBAL: 'Worldwide',
   };
-  const names = new Intl.DisplayNames(['en'], { type: 'region' });
-  const price = new Intl.NumberFormat('en', { style: 'currency', currency: 'EUR' });
-  let catalogs = $state<Snapshot[]>([]);
-  let preview = $state<Snapshot>();
-  let error = $state(''),
-    loading = $state(true),
-    offline = $state(false);
-  let now = $state(Date.now());
-  let country = $state(''),
-    category = $state('all'),
-    online = $state(false),
-    available = $state(false),
-    sort = $state('stock');
-  const all = $derived((preview ? [preview] : catalogs).flatMap((s) => offers(s, now)));
-  const countries = $derived([...new Set(all.flatMap((p) => p.shipsTo))].sort());
+  const options = {
+    hubs: 'Hubs',
+    shockers: 'Shockers',
+    prints3d: '3D prints',
+    official: 'Official designs',
+  };
+  type Filter = keyof typeof options;
+  const keys = Object.keys(options) as Filter[];
+  let region = $state('');
+  let filters = $state<Filter[]>([]);
   const results = $derived(
-    all
-      .filter(
-        (p) =>
-          (!country || p.shipsTo.includes(country)) &&
-          (category === 'all' || p.category === category) &&
-          (!online || p.method !== 'Inquiry') &&
-          (!available || p.limit)
-      )
-      .sort((a, b) =>
-        sort === 'price'
-          ? (a.price ?? Infinity) - (b.price ?? Infinity)
-          : sort === 'seller'
-            ? a.seller.localeCompare(b.seller)
-            : Number(!!b.limit) - Number(!!a.limit)
-      )
+    vendors.filter(
+      (v) =>
+        (!region || v.shipsTo === 'GLOBAL' || v.shipsTo === region) &&
+        filters.every((key) => v[key])
+    )
   );
-  let dialog: HTMLDialogElement;
-  let selection = $state(''),
-    qty = $state(1),
-    message = $state('');
-  const item = $derived(all.find((p) => p.key === selection));
-  const draft = $derived(
-    item
-      ? 'Hi ' +
-          item.seller +
-          ', could you confirm pricing and shipping' +
-          (country ? ' to ' + names.of(country) : '') +
-          ' for ' +
-          qty +
-          ' × ' +
-          item.product +
-          '?'
-      : ''
-  );
-  const valid = $derived(item && Number.isInteger(qty) && qty >= 1 && qty <= item.limit);
-  async function select(key: string) {
-    selection = key;
-    qty = 1;
-    message = '';
-    await tick();
-    dialog.showModal();
-  }
   onMount(() => {
-    const controller = new AbortController();
-    async function refresh() {
-      try {
-        const response = await fetch('/api/catalog', { signal: controller.signal });
-        if (!response.ok) throw Error();
-        catalogs = await response.json();
-        offline = catalogs.some((c) => c.failed);
-      } catch {
-        offline = true;
-      } finally {
-        now = Date.now();
-        loading = false;
-      }
-    }
-    void refresh();
-    const interval = setInterval(refresh, 60000);
-    return () => {
-      controller.abort();
-      clearInterval(interval);
-    };
+    const params = page.url.searchParams;
+    region = params.get('region') ?? '';
+    if (!Object.hasOwn(regions, region)) region = '';
+    filters = keys.filter((key) => params.get(key) === '1');
   });
-  function reset() {
-    country = '';
-    category = 'all';
-    online = false;
-    available = false;
-    sort = 'stock';
-  }
-  async function loadFile(file?: File) {
-    if (!file) return;
-    try {
-      if (file.size > 128000) throw Error('File exceeds 128 KB.');
-      preview = {
-        data: parseCatalog(JSON.parse(await file.text())),
-        failed: false,
-        good: Date.now(),
-      };
-      error = '';
-      reset();
-    } catch (e) {
-      error = e instanceof Error ? e.message : 'Invalid catalog';
+  function update() {
+    const url = new SvelteURL(page.url.href);
+    for (const key of keys) {
+      if (filters.includes(key)) url.searchParams.set(key, '1');
+      else url.searchParams.delete(key);
     }
-  }
-  async function copy(text: string) {
-    try {
-      await navigator.clipboard.writeText(text);
-      message = 'Copied. Send it directly to the seller.';
-    } catch {
-      message = 'Select and copy the message above.';
-    }
+    if (region) url.searchParams.set('region', region);
+    else url.searchParams.delete('region');
+    url.hash = '';
+    // eslint-disable-next-line svelte/no-navigation-without-resolve -- Keep the current localized path and change only filters.
+    replaceState(url, page.state);
   }
 </script>
 
 <svelte:head>
-  <title>Buy hardware · OpenShock</title><meta name="robots" content="noindex" />
+  <title>Buy hardware · OpenShock</title>
+  <meta
+    name="description"
+    content="Find community sellers of OpenShock hubs, shockers and 3D prints by shipping region and design."
+  />
 </svelte:head>
-<main class="pt-28 pb-32">
+<main class="pt-32 pb-28">
   <Container>
-    <section
-      class="bg-card border-foreground/10 relative mb-8 overflow-hidden rounded-3xl border px-7 py-10 sm:px-12"
+    <p class="text-primary text-sm font-semibold tracking-widest uppercase">Community vendors</p>
+    <h1 class="my-4 text-5xl font-bold tracking-tight">Buy hardware</h1>
+    <p class="text-muted-foreground max-w-2xl">
+      Compare independent sellers and contact them directly to confirm stock, shipping and payment.
+      Listings are self-reported. OpenShock does not vet sellers or guarantee their products or
+      services.
+    </p>
+    <div
+      class="border-foreground/10 my-8 flex flex-wrap items-center gap-5 border-y py-5"
+      onchange={update}
     >
-      <img
-        src={asset('images/OpenShockCoreV2CasePink.webp')}
-        alt=""
-        class="absolute top-0 right-0 hidden h-full w-1/3 object-contain md:block"
-      />
-      <div class="relative md:w-2/3">
-        <p class="text-primary mb-3 text-xs font-bold tracking-widest uppercase">
-          Storefront prototype
-        </p>
-        <h1 class="mb-4 text-4xl font-bold tracking-tight sm:text-5xl">Buy hardware</h1>
-        <p class="text-muted-foreground mb-4">
-          Compare independent sellers and find a kit that ships to you. These listings are
-          fictional. No orders or payments are processed.
-        </p>
-        <a
-          class="font-semibold underline underline-offset-4"
-          href="https://wiki.openshock.org/vendors/hardware/"
-        >
-          Shop with real vendors ↗
-        </a>
-      </div>
-    </section>
-    <div class="flex flex-wrap items-center gap-3">
       <label>
-        Ship to <select bind:value={country}>
-          <option value="">Any destination</option>{#each countries as code (code)}<option
-              value={code}
-            >
-              {names.of(code)}
+        Ships to
+        <select class="bg-card border-foreground/20 rounded-lg border p-2" bind:value={region}>
+          <option value="">Any destination</option>
+          {#each Object.entries(regions) as [code, label] (code)}<option value={code}>
+              {label}
             </option>{/each}
         </select>
       </label>
-      <label><input type="checkbox" bind:checked={available} /> Available only</label>
-      <label><input type="checkbox" bind:checked={online} /> Online checkout only</label>
-      <label class="sm:ml-auto">
-        Sort by <select bind:value={sort}>
-          <option value="stock">Availability</option><option value="price">
-            Lowest price
-          </option><option value="seller">Seller</option>
-        </select>
-      </label>
-    </div>
-    <div class="my-6 flex flex-wrap gap-2">
-      {#each Object.entries(categories) as [key, label] (key)}
-        <button aria-pressed={category === key} onclick={() => (category = key)}>{label}</button>
+      {#each keys as key (key)}
+        <label class="cursor-pointer">
+          <input class="accent-primary" type="checkbox" value={key} bind:group={filters} />
+          {options[key]}
+        </label>
       {/each}
     </div>
-    {#if preview}<p class="mb-4">
-        Local preview · {preview.data?.vendor}
-        <button
-          onclick={() => {
-            preview = undefined;
-            reset();
-          }}
+    <p class="text-muted-foreground mb-4 text-sm" aria-live="polite">
+      {results.length} of {vendors.length} sellers · Official designs use OpenShock PCBs designed by Nullstalgia.
+    </p>
+    <div class="grid items-start gap-5 lg:grid-cols-2">
+      {#each results as vendor (vendor.id)}
+        <article
+          id={vendor.id}
+          class="bg-card border-foreground/10 target:border-primary scroll-mt-28 rounded-2xl border p-6 wrap-anywhere"
         >
-          Exit preview
-        </button>
-      </p>
-    {:else if offline}<p role="status">
-        Some catalogs could not be refreshed. Showing recent data where available.
-      </p>{/if}
-    {#if loading && !preview}<p>Loading sellers…</p>
-    {:else if !results.length}<p>
-        No matching listings. <button onclick={reset}>Reset filters</button>
-      </p>
-    {:else}
-      <p class="text-muted-foreground mb-4 text-sm" aria-live="polite">
-        {results.length} listings · Prices exclude shipping
-      </p>
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {#each results as p (p.key)}
-          <article
-            class="bg-card border-foreground/10 flex flex-col gap-3 rounded-2xl border p-6 wrap-anywhere"
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-xl font-bold">{vendor.name}</h2>
+            {#if vendor.paused}<strong class="text-primary">Sales on hold</strong>{/if}
+          </div>
+          <p class="text-muted-foreground mt-1 text-sm">
+            From {vendor.origin} · Ships to {vendor.destination ?? regions[vendor.shipsTo]}
+          </p>
+          <div class="my-4 flex flex-wrap gap-2">
+            {#each keys.filter((key) => vendor[key]) as key (key)}
+              <span class="bg-foreground/5 rounded-lg px-3 py-1 text-sm">{options[key]}</span>
+            {/each}
+            {#if !vendor.official}<span class="bg-foreground/5 rounded-lg px-3 py-1 text-sm">
+                Custom designs
+              </span>{/if}
+          </div>
+          {#each vendor.contact as line, i (i)}{@render paragraph(line)}{/each}
+          <details class="border-foreground/10 mt-4 border-t pt-4">
+            <summary class="cursor-pointer font-semibold">Seller details</summary>
+            {#each vendor.about as line, i (i)}{@render paragraph(line)}{/each}
+          </details>
+        </article>
+      {:else}
+        <p>
+          No matching sellers. <button
+            class="underline"
+            onclick={() => {
+              filters = [];
+              region = '';
+              update();
+            }}
           >
-            <div class="flex items-start justify-between gap-2 text-sm">
-              <span>{p.seller} · {p.origin}</span><span
-                class={['font-semibold', { 'text-primary': p.limit }]}
-              >
-                {p.status}
-              </span>
-            </div>
-            <h2 class="text-xl font-bold">{p.product}</h2>
-            <p class="text-muted-foreground mb-3 grow">{p.contents}</p>
-            <div class="flex items-center justify-between">
-              <strong class="text-lg">
-                {p.price === null ? 'Ask for price' : price.format(p.price)}
-              </strong><span class="text-muted-foreground text-sm">{p.method}</span>
-            </div>
-            <button class="action" disabled={!p.limit} onclick={() => select(p.key)}>
-              {!p.limit ? 'Unavailable' : p.method === 'Inquiry' ? 'Draft inquiry' : 'Review order'}
-            </button>
-          </article>
-        {/each}
-      </div>
-    {/if}
-    <details class="border-foreground/10 mt-10 border-t pt-6">
-      <summary class="cursor-pointer font-semibold">Preview catalog file</summary>
-      <p class="text-muted-foreground my-3">
-        Choose catalog.json to test your listings in this tab. The file stays on your device.
-      </p>
-      <input type="file" accept=".json" onchange={(e) => loadFile(e.currentTarget.files?.[0])} />
-      {#if error}<p role="alert">{error}</p>{/if}
-    </details>
+            Clear filters
+          </button>
+        </p>
+      {/each}
+    </div>
+    <p class="mt-10">
+      Want to list your shop? Contact a maintainer on <a href="https://discord.gg/OpenShock">
+        Discord
+      </a>.
+    </p>
   </Container>
 </main>
-<dialog
-  bind:this={dialog}
-  aria-label="Order preview"
-  class="bg-card text-foreground m-auto w-[min(92vw,28rem)] rounded-2xl p-7 wrap-anywhere backdrop:bg-black/70"
->
-  <div class="flex flex-col gap-4">
-    {#if item && item.limit}
-      <p class="text-muted-foreground">{item.seller} · {item.method}</p>
-      <h2 class="text-2xl font-bold">{item.product}</h2>
-      <p>{item.contents}</p>
-      <label>Quantity <input type="number" bind:value={qty} min="1" max={item.limit} /></label>
-      {#if !valid}<p>Choose 1 to {item.limit}.</p>
-      {:else if item.price === null}
-        <p>{draft}</p>
-        <button class="action" onclick={() => copy(draft)}>Copy inquiry</button>
-      {:else}
-        <strong>Subtotal {price.format(item.price * qty)}</strong>
-        <p>
-          Shipping and payment would be handled by {item.seller} at {new URL(item.url).hostname}.
-        </p>
-        <button
-          class="action"
-          onclick={() => (message = 'Demo complete. No order was placed or payment taken.')}
+{#snippet paragraph(line: (string | { label: string; url: string })[])}
+  <p class="mt-2 text-sm leading-relaxed">
+    {#each line as part, i (i)}{#if typeof part === 'string'}{part}{:else}<a
+          href={part.url}
+          rel="external noreferrer"
         >
-          Simulate {item.method} checkout
-        </button>
-      {/if}
-      <p role="status">{message}</p>
-    {:else}<p>This listing is no longer available.</p>{/if}
-    <button onclick={() => dialog.close()}>Close</button>
-  </div>
-</dialog>
+          {part.label}
+        </a>{/if}{/each}
+  </p>
+{/snippet}
 
 <style>
-  button,
-  select,
-  input:not([type='checkbox']) {
-    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-    padding: 0.55rem 0.85rem;
-    border-radius: 0.75rem;
-    background: var(--card);
-    font-size: 0.9rem;
-  }
-  button,
-  select,
-  summary {
-    cursor: pointer;
-  }
-  button {
-    font-weight: 600;
-  }
-  button:hover:not(:disabled) {
-    border-color: var(--primary);
-  }
-  button[aria-pressed='true'],
-  button.action:not(:disabled) {
-    background: var(--primary);
-    color: var(--primary-foreground);
-  }
-  button:disabled {
-    opacity: 0.55;
-    cursor: default;
-  }
-  input[type='checkbox'] {
-    accent-color: var(--primary);
+  a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 </style>
