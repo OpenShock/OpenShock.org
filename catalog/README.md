@@ -1,6 +1,8 @@
 # Hardware storefront prototype
 
-Run `pnpm dev` and open `/buy`. All six sample vendors are fictional. The checkout dialog simulates a single seller handoff. An inquiry copies text for the buyer. Neither flow sends an order. The real vendor directory remains linked.
+The main directory at `/buy` uses [public seller profiles](vendors.json) migrated from the OpenShock Wiki. Keep seller IDs stable for links from the Wiki. These profiles contain no inventory counts or prices.
+
+Run `pnpm dev` and open `/buy/demo`. All six sample vendors are fictional. The checkout dialog simulates a single seller handoff. An inquiry copies text for the buyer. Neither flow sends an order. The real vendor directory remains linked.
 
 ## Seller workflow
 

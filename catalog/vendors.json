@@ -1,0 +1,395 @@
+[
+  {
+    "id": "artisanforgedesigns",
+    "name": "ArtisanForgeDesigns",
+    "origin": "USA",
+    "shipsTo": "GLOBAL",
+    "hubs": true,
+    "shockers": false,
+    "prints3d": true,
+    "official": false,
+    "paused": false,
+    "about": [
+      ["Selling pre-built OpenShock hubs and spacers."],
+      ["I also accept custom requests."]
+    ],
+    "contact": [
+      [
+        "Website/Store ",
+        {
+          "label": "artisanforgedesigns.com",
+          "url": "https://artisanforgedesigns.com"
+        }
+      ],
+      ["E-Mail artisanforgedesigns@gmail.com"]
+    ]
+  },
+  {
+    "id": "bosjesman",
+    "name": "BosjesMan",
+    "origin": "Unspecified",
+    "shipsTo": "GLOBAL",
+    "hubs": true,
+    "shockers": true,
+    "prints3d": true,
+    "official": false,
+    "paused": false,
+    "about": [["Started 2023-10-17."]],
+    "contact": [["Discord bosjesman"], ["Email shockers@bosjes.cc"]]
+  },
+  {
+    "id": "ebthing",
+    "name": "Ebthing",
+    "origin": "Australia",
+    "shipsTo": "OCEANIA",
+    "hubs": true,
+    "shockers": true,
+    "prints3d": true,
+    "official": false,
+    "paused": false,
+    "about": [
+      ["Started 2025-10-27."],
+      [
+        "Selling Hubs and Flatshocker kits and Fully assembled units via Their Website ",
+        {
+          "label": "shop.neuroi.au",
+          "url": "https://shop.neuroi.au"
+        },
+        " And via Discord"
+      ],
+      ["Ships primarily to Australia And other countrys within Oceania"],
+      [
+        "Has permission to sell parts and assembled shockers of the ",
+        {
+          "label": "Official FlatShocker",
+          "url": "https://github.com/tommaier123/FlatShocker"
+        },
+        "."
+      ]
+    ],
+    "contact": [["Discord ebthing"]]
+  },
+  {
+    "id": "luc",
+    "name": "Luc",
+    "origin": "Germany",
+    "shipsTo": "EU",
+    "hubs": true,
+    "shockers": false,
+    "prints3d": true,
+    "official": true,
+    "paused": false,
+    "about": [
+      ["Started 2023-02-23."],
+      ["Selling Hubs & 3D-Prints."],
+      [
+        "Hubs are custom PCB's, ",
+        {
+          "label": "OpenShock Core V2",
+          "url": "https://wiki.openshock.org/hardware/boards/openshock/core-v2"
+        },
+        " are specifically designed and made for OpenShock and offer the best experience."
+      ],
+      [
+        "Hubs can be purchased via KoFi Shop at ",
+        {
+          "label": "shop.luc.cat",
+          "url": "https://shop.luc.cat"
+        },
+        " or contact Luc via discord."
+      ],
+      ["Spacers are included with every purchase. Will print extra upon request."],
+      ["Shipping from Germany to EU + UK. Others upon inquiry beforehand."]
+    ],
+    "contact": [
+      [
+        "KoFi Shop ",
+        {
+          "label": "shop.luc.cat",
+          "url": "https://shop.luc.cat"
+        }
+      ],
+      ["Discord lucheart"],
+      ["openshock@luc.cat"]
+    ],
+    "destination": "EU and UK"
+  },
+  {
+    "id": "luvini",
+    "name": "Luvini",
+    "origin": "Brazil",
+    "shipsTo": "SA",
+    "hubs": true,
+    "shockers": true,
+    "prints3d": false,
+    "official": false,
+    "paused": false,
+    "about": [
+      ["Started 2026-04-21."],
+      [
+        "Selling Hubs & Shockers. Hubs use a custom design based on the ESP32-WROOM32 with a 433 MHz transmitter."
+      ],
+      ["Ships within 🇧🇷 Brazil only."]
+    ],
+    "contact": [["Discord luvini"], ["Telegram @luvinimeep"]],
+    "destination": "Brazil only"
+  },
+  {
+    "id": "markdaswolf",
+    "name": "MarkDasWolf",
+    "origin": "Austria",
+    "shipsTo": "EU",
+    "hubs": true,
+    "shockers": true,
+    "prints3d": true,
+    "official": false,
+    "paused": false,
+    "about": [
+      ["Started 2026-02-05."],
+      ["Shipping to Europe from Austria."],
+      ["Selling Hubs, Shockers & 3D-Prints."],
+      [
+        "Hubs are custom made ",
+        {
+          "label": "Wemos Lolin S3",
+          "url": "https://wiki.openshock.org/hardware/boards/wemos/lolin-s3"
+        },
+        " based. Shockers are ",
+        {
+          "label": "CaiXianlin",
+          "url": "https://wiki.openshock.org/hardware/shockers/caixianlin"
+        },
+        "."
+      ]
+    ],
+    "contact": [
+      [
+        "Shop ",
+        {
+          "label": "https://ko-fi.com/markdaswolf",
+          "url": "https://ko-fi.com/markdaswolf"
+        }
+      ],
+      [
+        "Telegram ",
+        {
+          "label": "https://t.me/markdaswolf",
+          "url": "https://t.me/markdaswolf"
+        }
+      ],
+      ["Email mail@markdaswolf.com"]
+    ]
+  },
+  {
+    "id": "meguminvrc",
+    "name": "MeguminVRC",
+    "origin": "Germany",
+    "shipsTo": "GLOBAL",
+    "hubs": true,
+    "shockers": true,
+    "prints3d": true,
+    "official": false,
+    "paused": false,
+    "about": [
+      ["Started 2026-01-09."],
+      [
+        "Hubs and Shockers can be purchased via the Website ",
+        {
+          "label": "shocker.club69.club",
+          "url": "https://shocker.club69.club/"
+        },
+        ". Will 3D-Print custom parts upon request. Has permission to sell parts for the Official FlatShocker."
+      ]
+    ],
+    "contact": [
+      ["Discord megumin_vrc"],
+      [
+        "Website ",
+        {
+          "label": "shocker.club69.club",
+          "url": "https://shocker.club69.club/"
+        }
+      ],
+      ["Email megumin@keemail.me"]
+    ]
+  },
+  {
+    "id": "millkox",
+    "name": "Millkox",
+    "origin": "Netherlands",
+    "shipsTo": "GLOBAL",
+    "hubs": true,
+    "shockers": true,
+    "prints3d": true,
+    "official": true,
+    "paused": false,
+    "about": [
+      ["Started 2025-07-06."],
+      ["Hubs, Shockers and Offline Remotes can be purchased through my Shop."],
+      ["Custom 3D prints can be ordered via discord."],
+      ["_The HUBs are using the latest OpenShock V2.2 board, designed by Nullstalgia_"]
+    ],
+    "contact": [
+      ["Discord millkox"],
+      [
+        "Shop: ",
+        {
+          "label": "milkieverse.cc",
+          "url": "https://milkieverse.cc"
+        }
+      ],
+      [
+        "Discord Server: ",
+        {
+          "label": "discord.milkieverse.cc",
+          "url": "https://discord.milkieverse.cc"
+        },
+        " (via support system)"
+      ]
+    ]
+  },
+  {
+    "id": "namelessnanashi",
+    "name": "NamelessNanashi",
+    "origin": "USA",
+    "shipsTo": "NA",
+    "hubs": true,
+    "shockers": false,
+    "prints3d": true,
+    "official": false,
+    "paused": false,
+    "about": [
+      ["Started 2025-08-07."],
+      ["Selling Hubs and Spacers via Discord or E-Mail inquiries."],
+      [
+        "Current spacers sold are a custom modified design found at ",
+        {
+          "label": "NanashiTheNameless/OpenShock-Custom-Spacer",
+          "url": "https://github.com/NanashiTheNameless/OpenShock-Custom-Spacer"
+        },
+        ", licensed under GPL-3.0, the same as the official designs."
+      ],
+      ["Will also 3D print custom parts upon request."],
+      [
+        "(Has permission to sell parts for the ",
+        {
+          "label": "Official FlatShocker",
+          "url": "https://github.com/tommaier123/FlatShocker"
+        },
+        " and the ",
+        {
+          "label": "Minimal hardware FlatShocker version by Ebthing",
+          "url": "https://www.printables.com/model/1455967-minimal-hardware-flatshocker"
+        },
+        ".)"
+      ],
+      [
+        "A list of reviews can be found in the ",
+        {
+          "label": "OpenShock Discord",
+          "url": "https://discord.gg/OpenShock"
+        },
+        " under the ",
+        {
+          "label": "Vendor Reviews",
+          "url": "https://discord.com/channels/1078124408775901204/1424434056652783616"
+        },
+        " section."
+      ],
+      [
+        "Read the ",
+        {
+          "label": "terms and policies",
+          "url": "https://github.com/NanashiTheNameless/NamelessNanashi-Seller-Terms"
+        },
+        " before ordering."
+      ],
+      ["Discord is significantly preferred to E-Mail. If you have both as an option use Discord."],
+      [
+        "Via Discord, please clarify that you are messaging about an OpenShock in your first message."
+      ],
+      [
+        "Via E-Mail, please include OpenShock in the subject somewhere. It will cause your email to be automatically sorted into the correct category, making it easier for me to prioritize responses."
+      ]
+    ],
+    "contact": [
+      [
+        "Store ",
+        {
+          "label": "store.namelessnanashi.dev",
+          "url": "https://store.namelessnanashi.dev/"
+        }
+      ],
+      ["Discord NamelessNanashi"],
+      ["E-Mail Nanashi@NamelessNanashi.dev"]
+    ],
+    "destination": "USA only"
+  },
+  {
+    "id": "nerex",
+    "name": "Nerex",
+    "origin": "Portugal",
+    "shipsTo": "EU",
+    "hubs": true,
+    "shockers": true,
+    "prints3d": true,
+    "official": false,
+    "paused": false,
+    "about": [
+      ["Started 2025-01-06. Reopening after a break between 2026-04-14 and 2026-10-07."],
+      [
+        "Hubs & Shockers can be purchased via KoFi Shop at ",
+        {
+          "label": "shop.nerexbcd.dev/openshock",
+          "url": "https://shop.nerexbcd.dev/openshock"
+        },
+        "."
+      ]
+    ],
+    "contact": [
+      ["Discord nerexbcd"],
+      [
+        "KoFi Shop ",
+        {
+          "label": "shop.nerexbcd.dev/openshock",
+          "url": "https://shop.nerexbcd.dev/openshock"
+        }
+      ],
+      ["Email products@nerexbcd.dev"]
+    ]
+  },
+  {
+    "id": "nullstalgia",
+    "name": "Nullstalgia",
+    "origin": "USA",
+    "shipsTo": "NA",
+    "hubs": true,
+    "shockers": true,
+    "prints3d": true,
+    "official": true,
+    "paused": true,
+    "about": [
+      ["On hold as of 2025 12 16 until further notice."],
+      [
+        {
+          "label": "Github",
+          "url": "https://github.com/nullstalgia"
+        }
+      ]
+    ],
+    "contact": []
+  },
+  {
+    "id": "sillypupkit",
+    "name": "Sillypupkit",
+    "origin": "Canada",
+    "shipsTo": "GLOBAL",
+    "hubs": true,
+    "shockers": true,
+    "prints3d": true,
+    "official": false,
+    "paused": false,
+    "about": [["Started 2024-09-07."], ["Selling Hubs, spacers, and Shockers via discord."]],
+    "contact": [["Discord sillypupkit"]]
+  }
+]
